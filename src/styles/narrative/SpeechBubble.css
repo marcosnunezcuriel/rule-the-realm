@@ -14,6 +14,7 @@
     left: 41%;
     width: 43%;
     background-color: var(--colour-panel);
+    background-image: var(--texture-parchment);
     color: var(--colour-text);
 }
 
@@ -31,29 +32,56 @@
     transform: rotate(45deg);
 }
 
+/* Nombre del interlocutor escrito con tinta ceremonial */
+
 .speech-bubble__speaker {
     margin: 0 0 var(--space-2-5);
+
+    padding-bottom: var(--space-1-5);
+
     color: var(--colour-gold);
+
     font-family: var(--font-display);
     font-size: var(--font-size-20);
+    font-weight: var(--font-weight-bold);
+
+    border-bottom: var(--border-thin)
+        solid var(--colour-border-muted);
 }
 
 .speech-bubble__text {
     margin: 0;
-    font-size: var(--font-size-16);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-17);
+    font-weight: var(--font-weight-semibold);
+
     line-height: var(--line-height-body);
 }
 
-/* Botones Siguiente y Continuar */
+/* Botones pequeños de cuero y latón */
+
 .speech-bubble__next {
     display: block;
+
     margin: var(--space-3-5) 0 0 auto;
     padding: var(--space-2) var(--space-4);
+
     background-color: var(--colour-button-alt);
-    border: var(--border-thin) solid var(--colour-border-gold);
+    background-image: var(--texture-button);
+
+    border: var(--border-thin)
+        solid var(--colour-metal);
+
     border-radius: var(--radius-xs);
-    color: var(--colour-gold);
+
+    box-shadow: var(--shadow-button);
+
+    color: var(--colour-button-text);
+
+    font-family: var(--font-display);
     font-size: var(--font-size-14);
+
     cursor: pointer;
 }
 
@@ -68,6 +96,7 @@
     min-width: var(--size-king-bubble-min);
     padding: var(--space-3) var(--space-4);
     background-color: var(--colour-king-bubble);
+    background-image: var(--texture-parchment);
 }
 
 .speech-bubble--king::after {
@@ -90,17 +119,34 @@
     gap: var(--space-3-5);
 }
 
+/* Sellos de lacre para las decisiones reales */
+
 .speech-bubble__choice {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: var(--size-choice);
     height: var(--size-choice);
-    border: none;
+
+    background-image: var(--texture-wax);
+
+    border: var(--border-thin)
+        solid var(--colour-metal-dark);
+
     border-radius: var(--radius-round);
-    color: var(--colour-white);
+
+    box-shadow: var(--shadow-wax);
+
+    color: var(--colour-button-text);
+
+    font-family: var(--font-display);
     font-size: var(--font-size-22);
     font-weight: var(--font-weight-bold);
+
+    text-shadow:
+        0 1px 2px var(--colour-shadow-45);
+
     cursor: pointer;
 }
 
@@ -121,7 +167,7 @@
 }
 
 .speech-bubble__separator {
-    color: var(--colour-panel);
+    color: var(--colour-border-gold);
     font-size: var(--font-size-26);
     font-weight: var(--font-weight-bold);
 }

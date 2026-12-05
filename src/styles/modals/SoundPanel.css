@@ -178,3 +178,28 @@
     outline: var(--border-medium) solid var(--colour-gold);
     outline-offset: var(--space-1);
 }
+
+/* Opciones inscritas sobre pequeñas placas de pergamino. */
+
+.sound-panel__option {
+    background-image: var(--texture-parchment);
+
+    border: var(--border-thin)
+        solid var(--colour-border-muted);
+}
+
+/* Relieve del apartado de música. */
+
+.sound-panel__ambiences {
+    box-shadow:
+        inset 0 1px 4px var(--colour-parchment-shadow);
+}
+
+/* Separador bajo el encabezado. */
+
+.sound-panel__header {
+    padding-bottom: var(--space-3);
+
+    border-bottom: var(--border-thin)
+        solid var(--colour-border-muted);
+}

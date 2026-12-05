@@ -177,3 +177,21 @@
 .day-summary__next:hover {
     border-color: var(--colour-gold);
 }
+
+/* Acabado del libro de cuentas de la Corona. */
+
+.day-summary__stat,
+.day-summary__modifier,
+.day-summary__modifier-effect,
+.day-summary__empty {
+    background-image: var(--texture-parchment);
+}
+
+/* Separador bajo el encabezado del documento. */
+
+.day-summary__subtitle {
+    padding-bottom: var(--space-4);
+
+    border-bottom: var(--border-thin)
+        solid var(--colour-border-muted);
+}

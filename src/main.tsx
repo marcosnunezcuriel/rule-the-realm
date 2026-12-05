@@ -1,6 +1,15 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
+// Tipografías de las crónicas de Astaria.
+import "@fontsource/almendra/latin-400.css";
+import "@fontsource/almendra/latin-700.css";
+
+import "@fontsource/eb-garamond/latin-400.css";
+import "@fontsource/eb-garamond/latin-600.css";
+import "@fontsource/eb-garamond/latin-700.css";
+import "@fontsource/eb-garamond/latin-400-italic.css";
+
 // Tokens de diseño.
 import "./styles/tokens/colours.css";
 import "./styles/tokens/fonts.css";

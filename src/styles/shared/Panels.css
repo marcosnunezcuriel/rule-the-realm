@@ -1,11 +1,21 @@
-/* Superficie común de los paneles del reino */
+/* Documentos reales sobre pergamino envejecido. */
+
 .realm-panel {
+    color: var(--colour-text);
+
     background-color: var(--colour-panel);
-    border: var(--border-medium) solid var(--colour-border-gold);
+    background-image: var(--texture-parchment);
+
+    border: var(--border-medium)
+        solid var(--colour-border-gold);
+
     border-radius: var(--radius-2xl);
+
+    box-shadow: var(--shadow-parchment);
 }
 
-/* Fondo oscurecido de las ventanas modales */
+/* Fondo oscuro de las ventanas modales */
+
 .realm-backdrop {
     inset: 0;
 

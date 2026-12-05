@@ -64,6 +64,16 @@
     padding: var(--space-4);
 
     background-color: var(--colour-card);
+    background-image: var(--texture-parchment);
+
+    color: var(--colour-gold);
+
+    box-shadow:
+        var(--shadow-engraving),
+        0 3px 6px var(--colour-shadow-25);
+
+    text-shadow: none;
+
     border-radius: var(--radius-md);
 
     font-size: var(--font-size-20);
@@ -77,6 +87,14 @@
     transform: translateY(-3px);
 }
 
+/* Iluminación del retrato al seleccionarlo. */
+
+.monarch-selection__option.realm-button--hover:hover:not(:disabled) {
+    background-color: var(--colour-parchment-light);
+
+    border-color: var(--colour-metal);
+}
+
 .monarch-selection__option img {
     display: block;
 
@@ -86,6 +104,10 @@
 
     aspect-ratio: 1;
     object-fit: contain;
+
+    filter: drop-shadow(
+        0 4px 5px var(--colour-shadow-25)
+    );
 }
 
 .monarch-selection__back {

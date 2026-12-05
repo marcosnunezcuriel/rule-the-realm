@@ -11,6 +11,7 @@
     padding: var(--space-3);
 
     background-color: var(--colour-panel);
+    background-image: var(--texture-parchment);
     border: var(--border-medium) solid var(--notification-color);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
@@ -112,7 +113,7 @@
     object-fit: contain;
 
     filter: drop-shadow(
-        0 0 1.5rem var(--colour-gold)
+        0 0 1.5rem var(--colour-metal-light)
     );
 }
 

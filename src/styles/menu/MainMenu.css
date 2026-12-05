@@ -32,6 +32,7 @@
 }
 
 /* Emblema del reino */
+/* Sello de lacre de la Corona de las Estrellas */
 .main-menu__emblem {
     display: flex;
     align-items: center;
@@ -40,7 +41,18 @@
     width: var(--size-menu-emblem);
     height: var(--size-menu-emblem);
 
-    border: var(--border-thin) solid var(--colour-border-gold);
+    background-color: var(--colour-wax);
+    background-image: var(--texture-wax);
+
+    border: var(--border-medium)
+        solid var(--colour-wax-dark);
+
+    border-radius: var(--radius-round);
+
+    box-shadow:
+        inset 0 0 0 5px var(--colour-wax),
+        inset 0 0 0 6px var(--colour-wax-light),
+        var(--shadow-wax);
 }
 
 .main-menu__emblem img {
@@ -49,22 +61,47 @@
     object-fit: contain;
 }
 
-/* Título del juego */
+/* Título de la crónica del juego */
 .main-menu__title {
     margin: var(--space-6-5) 0 0;
+
     color: var(--colour-gold);
+
     font-family: var(--font-display);
     font-size: var(--font-size-42);
-    letter-spacing: var(--tracking-4);
+    font-weight: var(--font-weight-bold);
+
+    letter-spacing: var(--tracking-2);
+
+    text-shadow:
+        0 1px 0 rgba(255, 246, 216, 0.75);
 }
 
+/* Inscripción bajo el título */
 .main-menu__subtitle {
     margin: var(--space-2-25) 0 0;
+
+    padding-bottom: var(--space-3);
+
     color: var(--colour-text-muted);
+
+    font-family: var(--font-display);
     font-size: var(--font-size-13);
     font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-4);
+
+    letter-spacing: var(--tracking-2);
     text-transform: uppercase;
+
+    background-image: linear-gradient(
+        90deg,
+        transparent,
+        var(--colour-border-gold),
+        transparent
+    );
+
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
 }
 
 /* Botones principales */
@@ -127,7 +164,7 @@
     transform: translateX(-50%);
 
     margin: 0;
-    color: var(--colour-text-muted);
+    color: var(--colour-leather-muted);
 
     font-size: var(--font-size-13);
     letter-spacing: var(--tracking-1);
@@ -234,7 +271,7 @@
 
     padding: var(--space-4);
 
-    background-color: rgba(4, 10, 24, 0.85);
+    background-color: var(--colour-overlay);
     backdrop-filter: blur(4px);
 }
 
@@ -272,4 +309,11 @@
     flex-shrink: 0;
 
     pointer-events: auto;
+}
+
+/* Foco visible sobre el cuero oscuro. */
+
+.main-menu__map:focus-visible,
+.main-menu__map-dismiss:focus-visible {
+    outline-color: var(--colour-metal-light);
 }

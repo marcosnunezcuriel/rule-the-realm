@@ -8,6 +8,10 @@
     min-height: var(--size-header-height);
     padding: var(--space-3) var(--space-8-5);
     background-color: var(--colour-panel);
+    background-image: var(--texture-parchment);
+    box-shadow:
+        inset 0 -3px 0 var(--colour-metal),
+        0 3px 6px var(--colour-shadow-35);
     border-bottom: var(--border-thin) solid var(--colour-header-border);
 }
 
@@ -19,14 +23,29 @@
     min-width: 0;
 }
 
+/* Sello real de la cabecera */
+
 .site-header__logo {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: var(--size-header-logo);
     height: var(--size-header-logo);
     flex-shrink: 0;
-    border: var(--border-thin) solid var(--colour-border-gold);
+
+    background-color: var(--colour-wax);
+    background-image: var(--texture-wax);
+
+    border: var(--border-thin)
+        solid var(--colour-wax-dark);
+
+    border-radius: var(--radius-round);
+
+    box-shadow:
+        inset 0 0 0 3px var(--colour-wax),
+        inset 0 0 0 4px var(--colour-wax-light),
+        var(--shadow-wax);
 }
 
 .site-header__logo img {
@@ -41,7 +60,7 @@
     color: var(--colour-gold);
     font-family: var(--font-display);
     font-size: var(--font-size-27);
-    letter-spacing: var(--tracking-3);
+    letter-spacing: var(--tracking-1);
 }
 
 .site-header__identity p {
@@ -49,7 +68,7 @@
     color: var(--colour-text-header-muted);
     font-size: var(--font-size-11);
     font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-3);
+    letter-spacing: var(--tracking-1);
     text-transform: uppercase;
 }
 
@@ -72,6 +91,9 @@
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--tracking-2);
+    background-color: var(--colour-card-inset);
+    background-image: var(--texture-parchment);
+    box-shadow: inset 0 1px 4px var(--colour-parchment-shadow);
     text-transform: uppercase;
     white-space: nowrap;
 }
@@ -90,7 +112,7 @@
     height: var(--size-header-control);
     flex-shrink: 0;
 
-    background-color: var(--colour-card);
+    background-color: var(--colour-button);
 }
 
 .site-header__menu svg {

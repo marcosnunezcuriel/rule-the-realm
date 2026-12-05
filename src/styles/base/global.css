@@ -9,6 +9,7 @@ body {
     min-width: var(--size-min-viewport);
     min-height: 100vh;
     background-color: var(--colour-background);
+    background-image: var(--texture-leather);
     color: var(--colour-text);
     font-family: var(--font-body);
     font-size: var(--font-size-16);
@@ -46,4 +47,17 @@ button {
     overflow: hidden;
     user-select: none;
     -webkit-user-select: none;
+}
+
+/* Material común de las pantallas del reino.
+   Las ilustraciones y personajes conservan sus propios fondos. */
+
+.main-menu,
+.monarch-selection,
+.narrative-parchment,
+.throne-scene,
+.day-summary,
+.game-over,
+.night-rest {
+    background-image: var(--texture-leather);
 }

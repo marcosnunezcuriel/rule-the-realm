@@ -5,8 +5,8 @@
     min-height: 0;
     overflow-y: auto;
     padding: var(--space-8);
-
-    background-color: var(--colour-background);
+    background-color: var(--colour-panel);
+    background-image: var(--texture-parchment);
     color: var(--colour-text);
 }
 
@@ -54,34 +54,38 @@
     gap: var(--space-4);
     min-height: 10rem;
     padding: var(--space-5);
-
     background-color: var(--colour-card);
+    background-image: var(--texture-parchment);
+    box-shadow: var(--shadow-engraving);
     border: var(--border-thin) solid var(--colour-border-gold);
     border-radius: var(--radius-md);
 }
 
-/* Logros conseguidos: borde y resplandor dorados */
-.collection-screen__card--unlocked {
-    background-color: color-mix(
-        in srgb,
-        var(--colour-card) 92%,
-        var(--colour-gold) 8%
-    );
+/* Recompensa inscrita en el inventario real. */
 
-    border-color: var(--colour-gold);
+.collection-screen__card--unlocked {
+    background-color: var(--colour-parchment-light);
+
+    border-color: var(--colour-metal);
 
     box-shadow:
-        0 0 var(--space-6)
-        color-mix(
-            in srgb,
-            var(--colour-gold) 30%,
-            transparent
-        );
+        var(--shadow-engraving),
+        0 3px 6px var(--colour-shadow-25);
 }
 
+/* Entradas todavía no incorporadas a la colección. */
+
 .collection-screen__card--locked {
-    opacity: 0.55;
-    border-color: var(--colour-text-muted);
+    opacity: 1;
+
+    background-color: var(--colour-card-inset);
+    border-color: var(--colour-border-muted);
+}
+
+.collection-screen__card--locked .collection-screen__icon,
+.collection-screen__card--locked .collection-screen__name,
+.collection-screen__card--locked .collection-screen__status {
+    color: var(--colour-text-muted);
 }
 
 .collection-screen__icon {

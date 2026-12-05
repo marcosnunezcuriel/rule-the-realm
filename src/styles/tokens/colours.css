@@ -1,71 +1,156 @@
-/* Paleta central de Rule the Realm.
-   Cambiar estos valores actualiza todas las pantallas. */
+/* Paleta de las crónicas de Astaria.
+   Pergamino, tinta, cuero, madera, latón y lacre. */
+
 :root {
     --colour-black: #000000;
     --colour-white: #ffffff;
 
     /* Fondos y superficies */
-    --colour-background: #0f1723;
-    --colour-panel: #121c2a;
-    --colour-card: #1d2a3b;
-    --colour-card-inset: #172435;
-    --colour-card-critical: #35212a;
-    --colour-header-border: #253143;
+    --colour-background: #38271b;
+    --colour-panel: #e5cda0;
+    --colour-card: #efdbb4;
+    --colour-card-inset: #dcc198;
+    --colour-card-critical: #e5b7a0;
+    --colour-header-border: #906438;
 
-    /* Textos y detalles dorados */
-    --colour-text: #e8dfd0;
-    --colour-text-muted: #a3b4cd;
-    --colour-text-header-muted: #a3aebd;
-    --colour-gold: #e6b875;
-    --colour-gold-soft: #d5a96d;
-    --colour-gold-dim: #756247;
-    --colour-border-gold: #b58a4d;
-    --colour-border-muted: #59472f;
+    /* Tinta y detalles ceremoniales */
+    --colour-text: #422a19;
+    --colour-text-muted: #705033;
+    --colour-text-header-muted: #705033;
 
-    /* Botones oscuros */
-    --colour-button: #253449;
-    --colour-button-hover: #344762;
-    --colour-button-alt: #293748;
-    --colour-button-alt-hover: #40536a;
+    --colour-gold: #803323;
+    --colour-gold-soft: #684023;
+    --colour-gold-dim: #87603b;
 
-    /* Valores de las estadísticas del reino */
-    --colour-stat-gold: #d4a73e;
-    --colour-stat-prestige: #e58a35;
-    --colour-stat-faith: #a77bd8;
-    --colour-stat-population: #397fb9;
-    --colour-stat-army: #368a5d;
+    --colour-border-gold: #906438;
+    --colour-border-muted: #b39466;
 
-    /* Valores por defecto; los componentes pueden sobrescribirlos. */
+    /* Metal envejecido */
+    --colour-metal: #ad8248;
+    --colour-metal-light: #e1c18b;
+    --colour-metal-dark: #654323;
+
+    /* Textos sobre superficies oscuras */
+    --colour-button-text: #f7e7c7;
+    --colour-leather-muted: #d6bc96;
+
+    /* Botones de cuero */
+    --colour-button: #654323;
+    --colour-button-hover: #805735;
+    --colour-button-alt: #654323;
+    --colour-button-alt-hover: #805735;
+
+    /* Lacre del sello real */
+    --colour-wax: #803323;
+    --colour-wax-light: #b96449;
+    --colour-wax-dark: #4b1c15;
+
+    /* Pigmentos de las estadísticas */
+    --colour-stat-gold: #79500d;
+    --colour-stat-prestige: #983f24;
+    --colour-stat-faith: #694477;
+    --colour-stat-population: #285d7d;
+    --colour-stat-army: #346044;
+
     --stat-color: var(--colour-gold);
     --game-over-color: var(--colour-gold);
 
     /* Consecuencias y decisiones */
-    --colour-positive: #72d6a0;
-    --colour-negative: #f08080;
-    --colour-choice-yes: #238b55;
-    --colour-choice-yes-hover: #2eaa6b;
-    --colour-choice-no: #b33e47;
-    --colour-choice-no-hover: #d64c56;
-    --colour-king-bubble: #e8dac0;
+    --colour-positive: #285b38;
+    --colour-negative: #962e28;
 
-    /* Pergamino narrativo */
-    --colour-parchment-light: #f9eccc;
-    --colour-parchment-middle: #e8d2a4;
-    --colour-parchment-dark: #c9ab78;
-    --colour-parchment-text: #3c2b1b;
-    --colour-parchment-muted: #775a38;
+    --colour-choice-yes: #42633e;
+    --colour-choice-yes-hover: #577d4f;
+
+    --colour-choice-no: #913b2d;
+    --colour-choice-no-hover: #ad4d3c;
+
+    --colour-king-bubble: #e8d0a1;
+
+    /* Pergaminos narrativos */
+    --colour-parchment-light: #f5e5c2;
+    --colour-parchment-middle: #e5cda0;
+    --colour-parchment-dark: #c5a06b;
+
+    --colour-parchment-text: #422a19;
+    --colour-parchment-muted: #705033;
     --colour-parchment-divider: #a28151;
-    --colour-parchment-border: #9d753d;
-    --colour-parchment-button: #634521;
-    --colour-parchment-button-hover: #79582b;
-    --colour-parchment-button-border: #8f6834;
-    --colour-parchment-button-text: #f7e8c8;
+    --colour-parchment-border: #906438;
 
-    /* Colores con transparencia: sombras y capas */
-    --colour-shadow-25: rgba(0, 0, 0, 0.25);
-    --colour-shadow-35: rgba(0, 0, 0, 0.35);
-    --colour-shadow-45: rgba(0, 0, 0, 0.45);
-    --colour-overlay: rgba(0, 0, 0, 0.75);
-    --colour-parchment-shadow: rgba(99, 58, 20, 0.22);
-    --colour-critical-glow: rgba(240, 128, 128, 0.2);
+    --colour-parchment-button: #654323;
+    --colour-parchment-button-hover: #805735;
+    --colour-parchment-button-border: #906438;
+    --colour-parchment-button-text: #f7e7c7;
+
+    /* Sombras y capas */
+    --colour-shadow-25: rgba(31, 16, 8, 0.25);
+    --colour-shadow-35: rgba(31, 16, 8, 0.35);
+    --colour-shadow-45: rgba(31, 16, 8, 0.45);
+
+    --colour-overlay: rgba(22, 12, 6, 0.82);
+
+    --colour-parchment-shadow: rgba(104, 60, 24, 0.25);
+    --colour-critical-glow: rgba(150, 46, 40, 0.24);
+
+    /* Textura de pergamino envejecido */
+    --texture-parchment:
+        radial-gradient(
+            ellipse at 48% 40%,
+            rgba(255, 246, 216, 0.35),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            transparent 55%,
+            rgba(111, 65, 27, 0.18) 100%
+        ),
+        repeating-linear-gradient(
+            37deg,
+            rgba(111, 65, 27, 0.025) 0px,
+            rgba(111, 65, 27, 0.025) 1px,
+            transparent 1px,
+            transparent 5px
+        );
+
+    /* Textura oscura de cuero */
+    --texture-leather:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(160, 112, 62, 0.23),
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(15, 7, 3, 0.55) 100%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 230, 180, 0.025) 0px,
+            rgba(255, 230, 180, 0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        );
+
+    /* Acabado de los botones */
+    --texture-button:
+        linear-gradient(
+            180deg,
+            rgba(255, 226, 176, 0.17) 0%,
+            transparent 45%,
+            rgba(20, 10, 4, 0.24) 100%
+        );
+
+    /* Acabado de los sellos de lacre */
+    --texture-wax:
+        radial-gradient(
+            circle at 35% 25%,
+            rgba(255, 210, 170, 0.35),
+            transparent 55%
+        ),
+        radial-gradient(
+            circle,
+            transparent 45%,
+            rgba(25, 8, 3, 0.32) 100%
+        );
 }

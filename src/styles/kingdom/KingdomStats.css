@@ -20,6 +20,7 @@
     min-height: var(--size-stats-card-height);
     padding: var(--space-3-5) var(--space-4);
     background-color: var(--colour-card);
+    background-image: var(--texture-parchment);
     border: var(--border-thin) solid var(--stat-color);
     border-left-width: var(--border-accent);
     border-radius: var(--radius-md);

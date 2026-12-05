@@ -29,12 +29,15 @@
     max-height: 100%;
     padding: var(--space-9-5) var(--space-14-5);
     color: var(--colour-parchment-text);
-    background: radial-gradient(
-        ellipse at 50% 45%,
-        var(--colour-parchment-light) 0%,
-        var(--colour-parchment-middle) 75%,
-        var(--colour-parchment-dark) 100%
-    );
+    background-color: var(--colour-parchment-middle);
+    background-image:
+        var(--texture-parchment),
+        radial-gradient(
+            ellipse at 50% 45%,
+            var(--colour-parchment-light) 0%,
+            var(--colour-parchment-middle) 75%,
+            var(--colour-parchment-dark) 100%
+        );
     border: var(--border-heavy) solid var(--colour-parchment-border);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-parchment);
@@ -52,13 +55,42 @@
     font-family: var(--font-display);
     font-size: var(--font-size-32);
     text-align: center;
+    color: var(--colour-gold);
 }
 
+/* Separador de tinta y pequeño rombo ornamental */
+
 .narrative-parchment__divider {
+    position: relative;
+
     width: min(100%, var(--size-parchment-divider));
     height: var(--border-thin);
+
     margin: var(--space-5) 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--colour-parchment-divider),
+        transparent
+    );
+}
+
+.narrative-parchment__divider::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 0.5rem;
+    height: 0.5rem;
+
     background-color: var(--colour-parchment-divider);
+
+    transform:
+        translate(-50%, -50%)
+        rotate(45deg);
 }
 
 /* Texto narrativo */
@@ -75,7 +107,8 @@
 .narrative-parchment__text .speech-bubble__text {
     width: 100%;
     color: var(--colour-parchment-text);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-22);
     line-height: var(--line-height-narrative);
     text-align: center;
@@ -100,6 +133,8 @@
     padding: var(--space-3) var(--space-5-5);
     color: var(--colour-parchment-button-text);
     background-color: var(--colour-parchment-button);
+    background-image: var(--texture-button);
+    box-shadow: var(--shadow-button);
     border: var(--border-thin) solid var(--colour-parchment-button-border);
     border-radius: var(--radius-sm);
     font-family: var(--font-display);
@@ -239,4 +274,10 @@
 
 .narrative-parchment--illustrated .narrative-parchment__footer {
     margin-top: var(--space-2);
+}
+
+/* El botón superior se encuentra sobre el fondo oscuro. */
+
+.narrative-parchment__skip:focus-visible {
+    outline-color: var(--colour-metal-light);
 }
