@@ -136,7 +136,8 @@ export const day04Events: GameEvent[] = [
                 ],
                 no: [
                     "Qué lástima... ¡Ya podía escuchar la melodía resonando por los salones del palacio!",
-                    "Guardaré mis partituras para otra ocasión.",
+                    "Guardaré mis partituras para otra ocasión",
+                    "Me marcho con la música a otra corte.",
                 ],
             },
         },
