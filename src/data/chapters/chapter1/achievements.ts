@@ -1,8 +1,13 @@
-// Define los logros asociados a las decisiones, acontecimientos y finalización del capítulo I.
+// Define los logros del Capítulo I,
+// ordenados cronológicamente según su desbloqueo.
 
 import type { AchievementDefinition } from "../../../types/achievements";
 
 export const chapter1Achievements = [
+    // ==========================================
+    // DÍA 1
+    // ==========================================
+
     {
         id: "hand-of-king",
         name: "Mano del rey",
@@ -13,16 +18,126 @@ export const chapter1Achievements = [
             answer: "yes",
         },
     },
+
+    // ==========================================
+    // DÍA 2
+    // ==========================================
+
     {
-        id: "great-circus",
-        name: "Gran circo",
-        description: "Permite que el gran circo actúe en la capital.",
+        id: "no-clowning-around",
+        name: "Sin payasadas",
+        description: "Rechaza la llegada del gran circo a la capital.",
         trigger: {
             type: "decision",
             eventId: "11",
+            answer: "no",
+        },
+    },
+
+    // ==========================================
+    // DÍA 3
+    // ==========================================
+
+    {
+        id: "people-first",
+        name: "El pueblo primero",
+        description: "Rechaza compensar al Conde de Campotrigo tras subvencionar el precio del trigo.",
+        trigger: {
+            type: "decision",
+            eventId: "15.1",
+            answer: "no",
+        },
+    },
+    {
+        id: "everything-has-a-price",
+        name: "Todo tiene un precio",
+        description: "Vende la colección de vinos de tu difunto padre.",
+        trigger: {
+            type: "decision",
+            eventId: "21",
             answer: "yes",
         },
     },
+
+    // ==========================================
+    // DÍA 4
+    // ==========================================
+
+    {
+        id: "iron-fist",
+        name: "Mano dura",
+        description: "Niega el perdón al ladrón arrepentido y deja que se cumpla su condena.",
+        trigger: {
+            type: "decision",
+            eventId: "25",
+            answer: "no",
+        },
+    },
+    {
+        id: "superstitious-king",
+        name: "Un rey supersticioso",
+        description: "Acepta financiar la ceremonia del cometa carmesí.",
+        trigger: {
+            type: "decision",
+            eventId: "28",
+            answer: "yes",
+        },
+    },
+
+    // ==========================================
+    // DÍA 5
+    // ==========================================
+
+    {
+        id: "first-class-cavalry",
+        name: "Caballería de primera",
+        description: "Renueva los caballos de la corona y encarga al herrero sus nuevas herraduras.",
+        trigger: {
+            type: "decision",
+            eventId: "26.1",
+            answer: "yes",
+        },
+    },
+    {
+        id: "gates-of-the-east",
+        name: "Las puertas de Oriente",
+        description: "Establece una ruta comercial entre Astaria y el Imperio Oriental.",
+        trigger: {
+            type: "decision",
+            eventId: "32",
+            answer: "yes",
+        },
+    },
+    {
+        id: "forest-protector",
+        name: "Protector del bosque",
+        description: "Impide que los comerciantes talen la arboleda sagrada.",
+        trigger: {
+            type: "decision",
+            eventId: "33",
+            answer: "yes",
+        },
+    },
+
+    // ==========================================
+    // DÍA 6
+    // ==========================================
+
+    {
+        id: "no-one-left-behind",
+        name: "Nadie se queda atrás",
+        description: "Financia el rescate de los barcos atrapados por la tormenta.",
+        trigger: {
+            type: "decision",
+            eventId: "35",
+            answer: "yes",
+        },
+    },
+
+    // ==========================================
+    // DÍA 7
+    // ==========================================
+
     {
         id: "emerald-fever",
         name: "Fiebre de esmeraldas",
@@ -39,54 +154,6 @@ export const chapter1Achievements = [
         trigger: {
             type: "event-complete",
             eventId: "13.1",
-        },
-    },
-    {
-        id: "everything-has-a-price",
-        name: "Todo tiene un precio",
-        description: "Vende la colección de vinos de tu difunto padre.",
-        trigger: {
-            type: "decision",
-            eventId: "21",
-            answer: "yes",
-        },
-    },
-    {
-        id: "royal-portrait",
-        name: "Para la posteridad",
-        description: "Consigue que el pintor termine tu retrato oficial.",
-        trigger: {
-            type: "event-complete",
-            eventId: "23.1",
-        },
-    },
-    {
-        id: "industrial-revolution",
-        name: "Revolución industrial",
-        description: "Consigue que el nuevo molino entre en funcionamiento.",
-        trigger: {
-            type: "event-complete",
-            eventId: "30.1",
-        },
-    },
-    {
-        id: "forest-protector",
-        name: "Protector del bosque",
-        description: "Impide que los comerciantes talen la arboleda sagrada.",
-        trigger: {
-            type: "decision",
-            eventId: "33",
-            answer: "yes",
-        },
-    },
-    {
-        id: "no-one-left-behind",
-        name: "Nadie se queda atrás",
-        description: "Financia el rescate de los barcos atrapados por la tormenta.",
-        trigger: {
-            type: "decision",
-            eventId: "35",
-            answer: "yes",
         },
     },
     {
@@ -119,6 +186,26 @@ export const chapter1Achievements = [
         },
     },
     {
+        id: "let-the-wine-flow",
+        name: "¡Que corra el vino!",
+        description: "Concede al bufón un barril de vino y deja que convierta la corte en una fiesta.",
+        trigger: {
+            type: "decision",
+            eventId: "42",
+            answer: "yes",
+        },
+    },
+    {
+        id: "all-that-glitters",
+        name: "No es oro todo lo que reluce",
+        description: "Rechaza el peligroso experimento del mago.",
+        trigger: {
+            type: "decision",
+            eventId: "43",
+            answer: "no",
+        },
+    },
+    {
         id: "moon-guard",
         name: "Guardia de la Luna",
         description: "Acepta la ayuda de la manada de hombres lobo.",
@@ -138,6 +225,11 @@ export const chapter1Achievements = [
             answer: "yes",
         },
     },
+
+    // ==========================================
+    // FINAL DEL CAPÍTULO I
+    // ==========================================
+
     {
         id: "first-steps",
         name: "Primeros pasos en el trono",

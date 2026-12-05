@@ -42,11 +42,16 @@ describe("Guardado permanente de logros", () => {
     });
 
     it("impide desbloquear el mismo logro dos veces", () => {
-        expect(unlockAchievement("great-circus")).toBe(true);
-        expect(unlockAchievement("great-circus")).toBe(false);
+        expect(
+            unlockAchievement("no-clowning-around")
+        ).toBe(true);
+
+        expect(
+            unlockAchievement("no-clowning-around")
+        ).toBe(false);
 
         expect(loadUnlockedAchievements()).toEqual([
-            "great-circus",
+            "no-clowning-around",
         ]);
     });
 
@@ -95,5 +100,23 @@ describe("Guardado permanente de logros", () => {
         );
 
         expect(loadUnlockedAchievements()).toEqual([]);
+    });
+
+    it("conserva los logros válidos y descarta los retirados del catálogo", () => {
+        window.localStorage.setItem(
+            ACHIEVEMENTS_KEY,
+            JSON.stringify([
+                "hand-of-king",
+                "great-circus",
+                "royal-portrait",
+                "industrial-revolution",
+                "first-steps",
+            ])
+        );
+
+        expect(loadUnlockedAchievements()).toEqual([
+            "hand-of-king",
+            "first-steps",
+        ]);
     });
 });
