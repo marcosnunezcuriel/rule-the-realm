@@ -11,12 +11,13 @@
     --colour-card: #efdbb4;
     --colour-card-inset: #dcc198;
     --colour-card-critical: #e5b7a0;
-    --colour-header-border: #906438;
+    --colour-header: #4a3526;
+    --colour-header-border: #705033;
 
     /* Tinta y detalles ceremoniales */
     --colour-text: #422a19;
     --colour-text-muted: #705033;
-    --colour-text-header-muted: #705033;
+    --colour-text-header-muted: #d6bc96;
 
     --colour-gold: #803323;
     --colour-gold-soft: #684023;
@@ -58,6 +59,13 @@
     /* Consecuencias y decisiones */
     --colour-positive: #285b38;
     --colour-negative: #962e28;
+
+    /* Pergaminos de notificaciones de modificadores */
+    --colour-modifier-added-background: #c6d9bb;
+    --colour-modifier-added-text: #20462b;
+
+    --colour-modifier-removed-background: #e5bcb4;
+    --colour-modifier-removed-text: #73231e;
 
     --colour-choice-yes: #42633e;
     --colour-choice-yes-hover: #577d4f;

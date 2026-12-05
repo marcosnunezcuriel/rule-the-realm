@@ -1,20 +1,40 @@
 /* Estilo general de los bocadillos */
+
 .speech-bubble {
     position: absolute;
     z-index: 3;
+
     padding: var(--space-4) var(--space-5);
-    border: var(--border-medium) solid var(--colour-border-gold);
+
+    background-color: var(--speech-bubble-colour);
+
+    /* Fundir la textura con el color del pico. */
+    background-image:
+        linear-gradient(
+            to top,
+            var(--speech-bubble-colour) 0,
+            var(--speech-bubble-colour) 1rem,
+            transparent 2.5rem
+        ),
+        var(--texture-parchment);
+
+    border: var(--border-medium)
+        solid var(--colour-border-gold);
+
     border-radius: var(--radius-bubble);
+
     box-shadow: var(--shadow-bubble);
 }
 
 /* Bocadillo del visitante */
+
 .speech-bubble--visitor {
+    --speech-bubble-colour: var(--colour-panel);
+
     bottom: 52%;
     left: 41%;
     width: 43%;
-    background-color: var(--colour-panel);
-    background-image: var(--texture-parchment);
+
     color: var(--colour-text);
 }
 
@@ -26,7 +46,7 @@
     bottom: -0.6875rem;
     width: var(--size-speech-tail);
     height: var(--size-speech-tail);
-    background-color: var(--colour-panel);
+    background-color: var(--speech-bubble-colour);
     border-right: var(--border-medium) solid var(--colour-border-gold);
     border-bottom: var(--border-medium) solid var(--colour-border-gold);
     transform: rotate(45deg);
@@ -90,26 +110,49 @@
 }
 
 /* Bocadillo del monarca */
+
 .speech-bubble--king {
+    --speech-bubble-colour: var(--colour-king-bubble);
+
     top: 50%;
     left: 31%;
+
     min-width: var(--size-king-bubble-min);
+
     padding: var(--space-3) var(--space-4);
-    background-color: var(--colour-king-bubble);
-    background-image: var(--texture-parchment);
 }
+
+/* Pico del bocadillo del monarca sin solapamiento interior. */
 
 .speech-bubble--king::after {
     content: "";
+
     position: absolute;
     left: 16%;
-    bottom: -0.6875rem;
+    bottom: calc(var(--size-speech-tail) / -2);
+
+    box-sizing: border-box;
+
     width: var(--size-speech-tail);
     height: var(--size-speech-tail);
-    background-color: var(--colour-king-bubble);
-    border-right: var(--border-medium) solid var(--colour-border-gold);
-    border-bottom: var(--border-medium) solid var(--colour-border-gold);
+
+    background-color: inherit;
+
+    border-right: var(--border-medium)
+        solid var(--colour-border-gold);
+
+    border-bottom: var(--border-medium)
+        solid var(--colour-border-gold);
+
     transform: rotate(45deg);
+
+    clip-path: polygon(
+        0 100%,
+        100% 0,
+        100% 100%
+    );
+
+    pointer-events: none;
 }
 
 .speech-bubble__choices {

@@ -95,7 +95,16 @@ function SoundPanel({
                         onClick={onClose}
                         aria-label="Cerrar panel de sonido"
                     >
-                        ×
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M6 6 18 18M18 6 6 18" />
+                        </svg>
                     </button>
                 </header>
 

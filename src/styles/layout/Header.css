@@ -4,15 +4,20 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     gap: var(--space-5);
+
     min-height: var(--size-header-height);
     padding: var(--space-3) var(--space-8-5);
-    background-color: var(--colour-panel);
-    background-image: var(--texture-parchment);
+
+    background-color: var(--colour-header);
+    background-image: var(--texture-leather);
+
+    border-bottom: var(--border-thin)
+        solid var(--colour-header-border);
+
     box-shadow:
-        inset 0 -3px 0 var(--colour-metal),
-        0 3px 6px var(--colour-shadow-35);
-    border-bottom: var(--border-thin) solid var(--colour-header-border);
+        0 2px 4px var(--colour-shadow-25);
 }
 
 /* Marca y emblema */
@@ -57,7 +62,7 @@
 /* Título y subtítulo */
 .site-header__identity h1 {
     margin: 0;
-    color: var(--colour-gold);
+    color: var(--colour-metal-light);
     font-family: var(--font-display);
     font-size: var(--font-size-27);
     letter-spacing: var(--tracking-1);
@@ -83,24 +88,33 @@
 .site-header__status {
     display: flex;
     align-items: center;
+
     height: var(--size-header-control);
     padding: 0 var(--space-4);
-    border: var(--border-thin) solid var(--colour-border-muted);
+
+    background-color: var(--colour-background);
+
+    border: var(--border-thin)
+        solid var(--colour-border-gold);
+
     border-radius: var(--radius-sm);
-    color: var(--colour-gold-soft);
+
+    color: var(--colour-metal-light);
+
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-semibold);
+
     letter-spacing: var(--tracking-2);
-    background-color: var(--colour-card-inset);
-    background-image: var(--texture-parchment);
-    box-shadow: inset 0 1px 4px var(--colour-parchment-shadow);
     text-transform: uppercase;
     white-space: nowrap;
+
+    box-shadow:
+        inset 0 1px 4px var(--colour-shadow-25);
 }
 
 .site-header__separator {
     margin: 0 var(--space-2-25);
-    color: var(--colour-gold-dim);
+    color: var(--colour-metal);
 }
 
 .site-header__menu {

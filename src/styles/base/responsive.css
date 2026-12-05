@@ -156,7 +156,7 @@
 
         justify-self: center;
 
-        width: min(32vw, 9rem);
+        width: min(26vw, 7rem);
         margin: 0;
     }
 
@@ -982,7 +982,7 @@
     }
 
     .main-menu__map {
-        width: min(30vw, 7.5rem);
+        width: min(24vw, 6rem);
     }
 
     .main-menu__panel {
@@ -1241,7 +1241,7 @@
     /* Mapa del menú */
 
     .main-menu__map {
-        width: min(16vw, 6rem);
+        width: min(12vw, 5rem);
     }
 
     /* Selección de monarca */
