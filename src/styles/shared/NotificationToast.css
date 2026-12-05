@@ -24,9 +24,9 @@
     --notification-text-color: var(--colour-gold);
 }
 
-/* Avisos de objetos: espacio para la imagen y la descripción */
+/* Avisos compactos de objetos conseguidos. */
 .notification-toast.notification-toast--item-unlocked {
-    width: min(24rem, calc(100% - var(--space-6)));
+    width: min(18rem, calc(100% - var(--space-6)));
 
     animation-name: item-toast-motion;
 }
@@ -77,13 +77,6 @@
     font-family: var(--font-display);
     font-size: var(--font-size-17);
     overflow-wrap: anywhere;
-}
-
-.notification-toast__description {
-    margin: var(--space-1) 0 0;
-    color: var(--colour-text-muted);
-    font-size: var(--font-size-13);
-    line-height: var(--line-height-body);
 }
 
 /* Aparición central del objeto conseguido */

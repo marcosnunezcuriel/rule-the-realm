@@ -41,7 +41,7 @@ function NotificationToast({
 
     const label =
         notification.kind === "item-unlocked"
-            ? "¡Nuevo objeto conseguido!"
+            ? "¡Objeto conseguido!"
             : notification.kind === "achievement"
                 ? "¡Logro desbloqueado!"
                 : notification.kind === "modifier-added"
@@ -125,12 +125,6 @@ function NotificationToast({
                     <strong className="notification-toast__name">
                         <FormattedText text={name} />
                     </strong>
-
-                    {item !== null && (
-                        <p className="notification-toast__description">
-                            <FormattedText text={item.description} />
-                        </p>
-                    )}
                 </div>
             </div>
         </>

@@ -435,7 +435,7 @@ describe("Responsabilidades de la aplicación", () => {
         ).toHaveBeenCalledTimes(1);
     });
 
-    it("conserva las preferencias de sonido y desbloquea el himno una sola vez", () => {
+    it("desbloquea el himno una sola vez y notifica cada entrega", () => {
         mountApp();
 
         runAction(({ audio }) => {
@@ -460,12 +460,8 @@ describe("Responsabilidades de la aplicación", () => {
             false
         );
 
+        // Primera entrega del himno.
         runAction(({ audio }) => {
-            audio.handleRewardUnlocked({
-                kind: "music",
-                track: "anthem",
-            });
-
             audio.handleRewardUnlocked({
                 kind: "music",
                 track: "anthem",
@@ -495,6 +491,38 @@ describe("Responsabilidades de la aplicación", () => {
             getApp().audio.soundSettings,
             true
         );
+
+        act(() => {
+            vi.advanceTimersByTime(5000);
+        });
+
+        expect(
+            getApp().notifications.activeNotification
+        ).toBeNull();
+
+        // Nueva entrega con el himno ya desbloqueado.
+        runAction(({ audio }) => {
+            audio.handleRewardUnlocked({
+                kind: "music",
+                track: "anthem",
+            });
+        });
+
+        expect(
+            getApp().notifications.activeNotification
+        ).toMatchObject({
+            kind: "item-unlocked",
+            id: "anthem-of-astaria",
+        });
+
+        // La colección no contiene duplicados.
+        expect(loadUnlockedItems()).toEqual([
+            "anthem-of-astaria",
+        ]);
+
+        expect(
+            getApp().audio.hymnUnlocked
+        ).toBe(true);
 
         act(() => {
             vi.advanceTimersByTime(5000);
@@ -566,7 +594,7 @@ describe("Responsabilidades de la aplicación", () => {
         ).toHaveBeenLastCalledWith(true);
     });
 
-    it("entrega el retrato correspondiente y no repite objetos conseguidos", () => {
+    it("notifica cada entrega de objetos sin duplicarlos en la colección", () => {
         mountApp();
 
         const reward = {
@@ -575,26 +603,16 @@ describe("Responsabilidades de la aplicación", () => {
             queenItemId: "royal-portrait-queen",
         } as const;
 
+        // Primera entrega del retrato del rey.
         runAction(({ notifications }) => {
             notifications.handleItemReward(
                 reward,
                 "king"
             );
-
-            notifications.handleItemReward(
-                reward,
-                "king"
-            );
-
-            notifications.handleItemReward(
-                reward,
-                "queen"
-            );
         });
 
         expect(loadUnlockedItems()).toEqual([
             "royal-portrait-king",
-            "royal-portrait-queen",
         ]);
 
         expect(
@@ -604,8 +622,56 @@ describe("Responsabilidades de la aplicación", () => {
             id: "royal-portrait-king",
         });
 
+        const firstSequence =
+            getApp().notifications.activeNotification?.sequence;
+
         act(() => {
             vi.advanceTimersByTime(5000);
+        });
+
+        expect(
+            getApp().notifications.activeNotification
+        ).toBeNull();
+
+        // Segunda entrega del mismo retrato.
+        runAction(({ notifications }) => {
+            notifications.handleItemReward(
+                reward,
+                "king"
+            );
+        });
+
+        expect(
+            getApp().notifications.activeNotification
+        ).toMatchObject({
+            kind: "item-unlocked",
+            id: "royal-portrait-king",
+        });
+
+        // Debe generarse una nueva notificación.
+        expect(
+            getApp().notifications.activeNotification?.sequence
+        ).not.toBe(firstSequence);
+
+        // El retrato no se duplica en el Tesoro Real.
+        expect(loadUnlockedItems()).toEqual([
+            "royal-portrait-king",
+        ]);
+
+        act(() => {
+            vi.advanceTimersByTime(5000);
+        });
+
+        expect(
+            getApp().notifications.activeNotification
+        ).toBeNull();
+
+        // Entrega del retrato de la reina.
+        runAction(({ notifications }) => {
+            notifications.handleItemReward(
+                reward,
+                "queen"
+            );
         });
 
         expect(
@@ -614,6 +680,11 @@ describe("Responsabilidades de la aplicación", () => {
             kind: "item-unlocked",
             id: "royal-portrait-queen",
         });
+
+        expect(loadUnlockedItems()).toEqual([
+            "royal-portrait-king",
+            "royal-portrait-queen",
+        ]);
 
         act(() => {
             vi.advanceTimersByTime(5000);

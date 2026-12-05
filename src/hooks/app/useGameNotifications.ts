@@ -160,7 +160,7 @@ export function useGameNotifications() {
         });
     }
 
-     // Registrar el objeto correspondiente al protagonista.
+    // Registrar el objeto y mostrar su entrega en cada partida.
     function handleItemReward(
         reward: Extract<GameReward, { kind: "item" }>,
         monarch: MonarchRole
@@ -169,10 +169,11 @@ export function useGameNotifications() {
             ? reward.queenItemId ?? reward.itemId
             : reward.itemId;
 
-        if (!unlockItem(id)) {
-            return;
-        }
+        // Incorporar el objeto a la colección si todavía
+        // no está desbloqueado.
+        unlockItem(id);
 
+        // Mostrar siempre la entrega del objeto.
         enqueueNotification({
             kind: "item-unlocked",
             id,

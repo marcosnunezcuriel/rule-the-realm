@@ -591,7 +591,7 @@
 
     .notification-toast.notification-toast--item-unlocked {
         width: min(
-            19rem,
+            17rem,
             calc(100% - 2 * var(--space-2))
         );
     }

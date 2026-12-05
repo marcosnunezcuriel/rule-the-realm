@@ -98,12 +98,18 @@ describe("Notificaciones del juego", () => {
             );
 
             expect(html).toContain(
-                "¡Nuevo objeto conseguido!"
+                "¡Objeto conseguido!"
             );
 
             expect(html).toContain(items[id].name);
             expect(html).toContain(items[id].image);
-            expect(html).toContain(items[id].description);
+
+            // La descripción solo aparece en el Tesoro Real.
+            expect(html).not.toContain(items[id].description);
+
+            expect(html).not.toContain(
+                "notification-toast__description"
+            );
         }
     );
 });

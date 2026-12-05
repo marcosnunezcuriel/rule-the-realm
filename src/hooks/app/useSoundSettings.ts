@@ -126,11 +126,12 @@ export function useSoundSettings(
     }
 
     function handleAnthemUnlocked() {
-        if (hymnUnlocked || !unlockAnthem()) {
-            return;
+        // Desbloquear la música únicamente la primera vez.
+        if (!hymnUnlocked && unlockAnthem()) {
+            setHymnUnlocked(true);
         }
 
-        setHymnUnlocked(true);
+        // Mostrar la entrega de la partitura en cada partida.
         onAnthemUnlocked();
     }
 
