@@ -105,6 +105,9 @@
     aspect-ratio: 1;
     object-fit: contain;
 
+    /* Orientar los monarcas hacia la derecha. */
+    transform: scaleX(-1);
+
     filter: drop-shadow(
         0 4px 5px var(--colour-shadow-25)
     );
