@@ -9,7 +9,7 @@ export const day03Events: GameEvent[] = [
         day: 3,
         order: 1,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/minstrel.png",
+        image: "/assets/characters/commoners/minstrel.webp",
         dialogue: {
             speaker: "Juglar",
             introduction: [
@@ -41,7 +41,7 @@ export const day03Events: GameEvent[] = [
         day: 3,
         order: 2,
         requiresUnlock: true,
-        image: "/assets/characters/nobles/count-wheatfield.png",
+        image: "/assets/characters/nobles/count-wheatfield.webp",
         dialogue: {
             speaker: "Conde de Campotrigo",
             introduction: [
@@ -73,7 +73,7 @@ export const day03Events: GameEvent[] = [
         day: 3,
         order: 3,
         requiresUnlock: true,
-        image: "/assets/characters/nobles/count-wheatfield.png",
+        image: "/assets/characters/nobles/count-wheatfield.webp",
         dialogue: {
             speaker: "Conde de Campotrigo",
             introduction: [
@@ -90,7 +90,7 @@ export const day03Events: GameEvent[] = [
         id: "17",
         day: 3,
         order: 4,
-        image: "/assets/characters/commoners/apothecary.png",
+        image: "/assets/characters/commoners/apothecary.webp",
         dialogue: {
             speaker: "Boticaria",
             introduction: [
@@ -121,7 +121,7 @@ export const day03Events: GameEvent[] = [
         id: "18",
         day: 3,
         order: 5,
-        image: "/assets/characters/commoners/blacksmith.png",
+        image: "/assets/characters/commoners/blacksmith.webp",
         dialogue: {
             speaker: "Herrero",
             introduction: [
@@ -155,7 +155,7 @@ export const day03Events: GameEvent[] = [
         id: "19",
         day: 3,
         order: 6,
-        image: "/assets/characters/army/master-arms.png",
+        image: "/assets/characters/army/master-arms.webp",
         dialogue: {
             speaker: "Maestro de armas",
             introduction: [
@@ -183,7 +183,7 @@ export const day03Events: GameEvent[] = [
         id: "20",
         day: 3,
         order: 7,
-        image: "/assets/characters/commoners/great-merchant.png",
+        image: "/assets/characters/commoners/great-merchant.webp",
         dialogue: {
             speaker: "Gran mercader",
             introduction: [
@@ -213,7 +213,7 @@ export const day03Events: GameEvent[] = [
         id: "21",
         day: 3,
         order: 8,
-        image: "/assets/characters/courtiers/court-sommelier.png",
+        image: "/assets/characters/courtiers/court-sommelier.webp",
         dialogue: {
             speaker: "Sumiller de la corte",
             introduction: [
@@ -247,7 +247,7 @@ export const day03Events: GameEvent[] = [
         id: "22",
         day: 3,
         order: 9,
-        image: "/assets/characters/fantasy/stone-golem.png",
+        image: "/assets/characters/fantasy/stone-golem.webp",
         dialogue: {
             speaker: "Golem de piedra",
             introduction: [

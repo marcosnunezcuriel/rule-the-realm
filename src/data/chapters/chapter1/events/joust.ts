@@ -11,7 +11,7 @@ export const joustEvent: GameEvent = {
         id: "joust",
         placement: "start-of-day",
     },
-    image: "/assets/characters/commoners/knight-champion.png",
+    image: "/assets/characters/commoners/knight-champion.webp",
     dialogue: {
         speaker: "Caballero campeón",
         introduction: [

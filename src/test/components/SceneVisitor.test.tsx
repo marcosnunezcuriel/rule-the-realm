@@ -29,7 +29,7 @@ function renderVisitor(
         root.render(
             <SceneVisitor
                 visitorPhase={phase}
-                visitorImage="/assets/characters/courtiers/royal-advisor.png"
+                visitorImage="/assets/characters/courtiers/royal-advisor.webp"
                 visitorName="Consejera Real"
                 onVisitorAnimationEnd={onAnimationEnd}
             />
@@ -88,7 +88,7 @@ describe("Componente común de visitantes", () => {
 
             expect(
                 image?.getAttribute("src")
-            ).toContain("royal-advisor.png");
+            ).toContain("royal-advisor.webp");
         }
     );
 

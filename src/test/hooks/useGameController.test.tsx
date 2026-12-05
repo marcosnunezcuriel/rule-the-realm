@@ -851,8 +851,8 @@ describe("Flujo y recuperación de partidas", () => {
 
                 background:
                     decision === "yes"
-                        ? "/assets/backgrounds/joust-king-2.png"
-                        : "/assets/backgrounds/joust-king.png",
+                        ? "/assets/backgrounds/joust-king-2.webp"
+                        : "/assets/backgrounds/joust-king.webp",
             });
         }
     );
@@ -973,7 +973,7 @@ describe("Flujo y recuperación de partidas", () => {
 
                         expect(
                             getController().specialScene?.background
-                        ).toContain("joust-king-2.png");
+                        ).toContain("joust-king-2.webp");
                     } else {
                         expect(
                             getController().screen

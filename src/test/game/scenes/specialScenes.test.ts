@@ -22,10 +22,10 @@ const day2EventIds = [
 
 describe("Motor de escenarios especiales", () => {
     it.each([
-        ["king", false, "joust-king.png"],
-        ["king", true, "joust-king-2.png"],
-        ["queen", false, "joust-queen.png"],
-        ["queen", true, "joust-queen-2.png"],
+        ["king", false, "joust-king.webp"],
+        ["king", true, "joust-king-2.webp"],
+        ["queen", false, "joust-queen.webp"],
+        ["queen", true, "joust-queen-2.webp"],
     ] as const)(
         "selecciona el fondo correcto para %s con hermano: %s",
         (monarch, withBrother, filename) => {

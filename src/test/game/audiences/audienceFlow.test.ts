@@ -14,7 +14,7 @@ const testAudience: GameEvent = {
     id: "test-audience",
     day: 1,
     order: 1,
-    image: "/test-character.png",
+    image: "/test-character.webp",
 
     dialogue: {
         speaker: "Visitante de prueba",
@@ -148,7 +148,7 @@ describe("Presentación de audiencias", () => {
         });
 
         expect(presentation.visitorImage).toBe(
-            "/test-character.png"
+            "/test-character.webp"
         );
 
         expect(presentation.dialogue.speaker).toBe(
@@ -185,7 +185,7 @@ describe("Presentación de audiencias", () => {
         });
 
         expect(presentation.visitorImage).toBe(
-            "/assets/characters/courtiers/royal-advisor.png"
+            "/assets/characters/courtiers/royal-advisor.webp"
         );
 
         expect(

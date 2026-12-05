@@ -68,7 +68,7 @@ export function getAudiencePresentation({
 
     const visitorImage =
         eventPresentation?.image ??
-        "/assets/characters/courtiers/royal-advisor.png";
+        "/assets/characters/courtiers/royal-advisor.webp";
 
     const dialogue =
         specialAudience === "defeat" && gameOverReason !== null

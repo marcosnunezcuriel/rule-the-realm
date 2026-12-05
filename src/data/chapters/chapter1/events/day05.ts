@@ -9,7 +9,7 @@ export const day05Events: GameEvent[] = [
         day: 5,
         order: 1,
         requiresUnlock: true,
-        image: "/assets/characters/fantasy/stone-golem.png",
+        image: "/assets/characters/fantasy/stone-golem.webp",
         dialogue: {
             speaker: "Golem de piedra",
             introduction: [
@@ -41,7 +41,7 @@ export const day05Events: GameEvent[] = [
         day: 5,
         order: 2,
         requiresUnlock: true,
-        image: "/assets/characters/fantasy/stone-golem.png",
+        image: "/assets/characters/fantasy/stone-golem.webp",
         dialogue: {
             speaker: "Golem de piedra",
             introduction: [
@@ -59,7 +59,7 @@ export const day05Events: GameEvent[] = [
         day: 5,
         order: 3,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/blacksmith.png",
+        image: "/assets/characters/commoners/blacksmith.webp",
         dialogue: {
             speaker: "Herrero",
             introduction: [
@@ -93,7 +93,7 @@ export const day05Events: GameEvent[] = [
         id: "29",
         day: 5,
         order: 4,
-        image: "/assets/characters/commoners/builder.png",
+        image: "/assets/characters/commoners/builder.webp",
         dialogue: {
             speaker: "Constructor",
             introduction: [
@@ -126,7 +126,7 @@ export const day05Events: GameEvent[] = [
         id: "30",
         day: 5,
         order: 5,
-        image: "/assets/characters/commoners/inventor.png",
+        image: "/assets/characters/commoners/inventor.webp",
         dialogue: {
             speaker: "Inventor",
             introduction: [
@@ -161,7 +161,7 @@ export const day05Events: GameEvent[] = [
         id: "31",
         day: 5,
         order: 6,
-        image: "/assets/characters/army/grand-admiral-royal-fleet.png",
+        image: "/assets/characters/army/grand-admiral-royal-fleet.webp",
         dialogue: {
             speaker: "Gran Almirante de la Flota Real",
             introduction: [
@@ -193,7 +193,7 @@ export const day05Events: GameEvent[] = [
         id: "32",
         day: 5,
         order: 7,
-        image: "/assets/characters/foreigners/geisha.png",
+        image: "/assets/characters/foreigners/geisha.webp",
         dialogue: {
             speaker: "Geisha",
             introduction: [
@@ -228,7 +228,7 @@ export const day05Events: GameEvent[] = [
         id: "33",
         day: 5,
         order: 8,
-        image: "/assets/characters/fantasy/forest-guardian.png",
+        image: "/assets/characters/fantasy/forest-guardian.webp",
         dialogue: {
             speaker: "Guardián del bosque",
             introduction: [
@@ -263,7 +263,7 @@ export const day05Events: GameEvent[] = [
         id: "34",
         day: 5,
         order: 9,
-        image: "/assets/characters/religious/street-prophet.png",
+        image: "/assets/characters/religious/street-prophet.webp",
         dialogue: {
             speaker: "Profeta callejero",
             introduction: [

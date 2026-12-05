@@ -9,7 +9,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 1,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/circus-ringmaster.png",
+        image: "/assets/characters/commoners/circus-ringmaster.webp",
         dialogue: {
             speaker: "Director del circo",
             introduction: [
@@ -26,7 +26,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 2,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/miner.png",
+        image: "/assets/characters/commoners/miner.webp",
         dialogue: {
             speaker: "Minero",
             introduction: [
@@ -44,7 +44,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 3,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/beggar-2.png",
+        image: "/assets/characters/commoners/beggar-2.webp",
         dialogue: {
             speaker: "Mendigo",
             introduction: [
@@ -63,7 +63,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 4,
         requiresUnlock: true,
-        image: "/assets/characters/courtiers/tax-collector.png",
+        image: "/assets/characters/courtiers/tax-collector.webp",
         dialogue: {
             speaker: "Recaudador de impuestos",
             introduction: [
@@ -80,7 +80,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 5,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/inventor.png",
+        image: "/assets/characters/commoners/inventor.webp",
         dialogue: {
             speaker: "Inventor",
             introduction: [
@@ -98,7 +98,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 6,
         requiresUnlock: true,
-        image: "/assets/characters/courtiers/royal-advisor.png",
+        image: "/assets/characters/courtiers/royal-advisor.webp",
         dialogue: {
             speaker: "Consejera Real",
             introduction: [
@@ -116,7 +116,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 7,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/fisherman.png",
+        image: "/assets/characters/commoners/fisherman.webp",
         dialogue: {
             speaker: "Pescador",
             introduction: [
@@ -135,7 +135,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 8,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/fisherman.png",
+        image: "/assets/characters/commoners/fisherman.webp",
         dialogue: {
             speaker: "Pescador",
             introduction: [
@@ -154,7 +154,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 9,
         requiresUnlock: true,
-        image: "/assets/characters/foreigners/grand-vizier.png",
+        image: "/assets/characters/foreigners/grand-vizier.webp",
         dialogue: {
             speaker: "Primer visir",
             introduction: [
@@ -186,7 +186,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 10,
         requiresUnlock: true,
-        image: "/assets/characters/army/commander-royal-guard.png",
+        image: "/assets/characters/army/commander-royal-guard.webp",
         dialogue: {
             speaker: "Comandante de la Guardia Real",
             introduction: [
@@ -218,7 +218,7 @@ export const day07Events: GameEvent[] = [
         day: 7,
         order: 11,
         requiresUnlock: true,
-        image: "/assets/characters/nobles/duke-enchantedforest.png",
+        image: "/assets/characters/nobles/duke-enchantedforest.webp",
         dialogue: {
             speaker: "Duque de Bosqueencantado",
             introduction: [
@@ -235,7 +235,7 @@ export const day07Events: GameEvent[] = [
         id: "41",
         day: 7,
         order: 12,
-        image: "/assets/characters/commoners/banker.png",
+        image: "/assets/characters/commoners/banker.webp",
         dialogue: {
             speaker: "Banquero real",
             introduction: [
@@ -268,7 +268,7 @@ export const day07Events: GameEvent[] = [
         id: "42",
         day: 7,
         order: 13,
-        image: "/assets/characters/courtiers/jester.png",
+        image: "/assets/characters/courtiers/jester.webp",
         dialogue: {
             speaker: "Bufón",
             introduction: [
@@ -299,7 +299,7 @@ export const day07Events: GameEvent[] = [
         id: "43",
         day: 7,
         order: 14,
-        image: "/assets/characters/fantasy/wizard.png",
+        image: "/assets/characters/fantasy/wizard.webp",
         dialogue: {
             speaker: "Mago",
             introduction: [
@@ -331,7 +331,7 @@ export const day07Events: GameEvent[] = [
         id: "44",
         day: 7,
         order: 15,
-        image: "/assets/characters/fantasy/werewolf.png",
+        image: "/assets/characters/fantasy/werewolf.webp",
         dialogue: {
             speaker: "Hombre lobo",
             introduction: [
@@ -367,7 +367,7 @@ export const day07Events: GameEvent[] = [
         id: "45",
         day: 7,
         order: 16,
-        image: "/assets/characters/courtiers/royal-advisor.png",
+        image: "/assets/characters/courtiers/royal-advisor.webp",
         dialogue: {
             speaker: "Consejera Real",
             introduction: [
@@ -402,7 +402,7 @@ export const day07Events: GameEvent[] = [
         id: "46",
         day: 7,
         order: 17,
-        image: "/assets/characters/courtiers/royal-herald.png",
+        image: "/assets/characters/courtiers/royal-herald.webp",
         dialogue: {
             speaker: "Heraldo",
             introduction: [

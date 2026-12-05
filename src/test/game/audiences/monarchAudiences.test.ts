@@ -41,7 +41,7 @@ describe("Audiencias según el protagonista", () => {
         );
 
         expect(presentation.visitorImage).toBe(
-            "/assets/characters/royalty/queen-standing.png"
+            "/assets/characters/royalty/queen-standing.webp"
         );
 
         expect(presentation.dialogue.speaker).toBe(
@@ -60,7 +60,7 @@ describe("Audiencias según el protagonista", () => {
         );
 
         expect(presentation.visitorImage).toBe(
-            "/assets/characters/royalty/king-standing.png"
+            "/assets/characters/royalty/king-standing.webp"
         );
 
         expect(presentation.dialogue.speaker).toBe(
@@ -199,7 +199,7 @@ describe("Audiencias según el protagonista", () => {
         expect(
             presentation.visitorImage
         ).toBe(
-            "/assets/characters/courtiers/royal-advisor.png"
+            "/assets/characters/courtiers/royal-advisor.webp"
         );
 
         expect(
@@ -217,7 +217,7 @@ describe("Audiencias según el protagonista", () => {
             day: 8,
             order: 1,
 
-            image: "/default.png",
+            image: "/default.webp",
 
             dialogue: {
                 speaker: "Visitante",
@@ -309,7 +309,7 @@ describe("Audiencias según el protagonista", () => {
             day: 8,
             order: 1,
 
-            image: "/default.png",
+            image: "/default.webp",
 
             dialogue: {
                 speaker: "Visitante",

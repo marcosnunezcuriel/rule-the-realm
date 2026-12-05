@@ -16,18 +16,18 @@ type SceneVisualEffect = {
 };
 
 export const defaultSceneBackgrounds: SceneBackgroundMap = {
-    morning: "/assets/backgrounds/background-morning.png",
-    evening: "/assets/backgrounds/background-evening.png",
-    night: "/assets/backgrounds/background-night.png",
+    morning: "/assets/backgrounds/background-morning.webp",
+    evening: "/assets/backgrounds/background-evening.webp",
+    night: "/assets/backgrounds/background-night.webp",
 };
 
 export const sceneThemes: SceneTheme[] = [
     {
         modifierId: "traveling-circus",
         backgrounds: {
-            morning: "/assets/backgrounds/background-morning-circus.png",
-            evening: "/assets/backgrounds/background-evening-circus.png",
-            night: "/assets/backgrounds/background-night-circus.png",
+            morning: "/assets/backgrounds/background-morning-circus.webp",
+            evening: "/assets/backgrounds/background-evening-circus.webp",
+            night: "/assets/backgrounds/background-night-circus.webp",
         },
     },
 ];

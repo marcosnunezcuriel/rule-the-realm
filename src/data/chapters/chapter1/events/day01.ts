@@ -8,7 +8,7 @@ export const day01Events: GameEvent[] = [
         id: "1",
         day: 1,
         order: 1,
-        image: "/assets/characters/courtiers/butler.png",
+        image: "/assets/characters/courtiers/butler.webp",
         dialogue: {
             speaker: "Mayordomo",
             introduction: [
@@ -38,7 +38,7 @@ export const day01Events: GameEvent[] = [
         id: "2",
         day: 1,
         order: 2,
-        image: "/assets/characters/courtiers/royal-advisor.png",
+        image: "/assets/characters/courtiers/royal-advisor.webp",
         dialogue: {
             speaker: "Consejera Real",
             introduction: [
@@ -72,7 +72,7 @@ export const day01Events: GameEvent[] = [
         id: "3",
         day: 1,
         order: 3,
-        image: "/assets/characters/army/commander-royal-guard.png",
+        image: "/assets/characters/army/commander-royal-guard.webp",
         dialogue: {
             speaker: "Comandante de la Guardia Real",
             introduction: [
@@ -108,7 +108,7 @@ export const day01Events: GameEvent[] = [
         id: "4",
         day: 1,
         order: 4,
-        image: "/assets/characters/royalty/princess.png",
+        image: "/assets/characters/royalty/princess.webp",
         dialogue: {
             speaker: "Princesa",
             introduction: [
@@ -140,7 +140,7 @@ export const day01Events: GameEvent[] = [
         id: "5",
         day: 1,
         order: 5,
-        image: "/assets/characters/nobles/count-wheatfield.png",
+        image: "/assets/characters/nobles/count-wheatfield.webp",
         dialogue: {
             speaker: "Conde de Campotrigo",
             introduction: [
@@ -169,7 +169,7 @@ export const day01Events: GameEvent[] = [
         id: "6",
         day: 1,
         order: 6,
-        image: "/assets/characters/royalty/prince.png",
+        image: "/assets/characters/royalty/prince.webp",
         dialogue: {
             speaker: "Príncipe",
             introduction: [
@@ -202,7 +202,7 @@ export const day01Events: GameEvent[] = [
         id: "7",
         day: 1,
         order: 7,
-        image: "/assets/characters/nobles/maquis-firerock.png",        
+        image: "/assets/characters/nobles/maquis-firerock.webp",        
         dialogue: {
             speaker: "Marqués de Rocafuego",
             introduction: [
@@ -231,7 +231,7 @@ export const day01Events: GameEvent[] = [
         id: "8",
         day: 1,
         order: 8,
-        image: "/assets/characters/royalty/kings-brother.png",
+        image: "/assets/characters/royalty/kings-brother.webp",
         queenVisitor: {
             speaker: "Hermano de la reina",
         },
@@ -273,7 +273,7 @@ export const day01Events: GameEvent[] = [
         id: "9",
         day: 1,
         order: 9,
-        image: "/assets/characters/nobles/duke-enchantedforest.png",
+        image: "/assets/characters/nobles/duke-enchantedforest.webp",
         dialogue: {
             speaker: "Duque de Bosqueencantado",
             introduction: [
@@ -313,9 +313,9 @@ export const day01Events: GameEvent[] = [
         id: "10",
         day: 1,
         order: 10,
-        image: "/assets/characters/royalty/queen-standing.png",
+        image: "/assets/characters/royalty/queen-standing.webp",
         queenVisitor: {
-            image: "/assets/characters/royalty/king-standing.png",
+            image: "/assets/characters/royalty/king-standing.webp",
             speaker: "Rey",
         },
         dialogue: {

@@ -34,7 +34,7 @@ function renderScene(
                 )
             }
             visitorPhase="speaking"
-            visitorImage="/assets/characters/courtiers/royal-advisor.png"
+            visitorImage="/assets/characters/courtiers/royal-advisor.webp"
             visitorName="Consejera Real"
             visitorKey="test"
             onVisitorAnimationEnd={() => {}}
@@ -73,7 +73,7 @@ describe("Escenario del salón del trono", () => {
         );
 
         expect(html).toContain(
-            "queen-throne-pose-1.png"
+            "queen-throne-pose-1.webp"
         );
     });
 
@@ -109,7 +109,7 @@ describe("Escenario del salón del trono", () => {
         ).toHaveLength(1);
 
         expect(html).toMatch(
-            /class="throne-stage__background throne-stage__background--active"[^>]*src="[^"]*background-evening\.png"/
+            /class="throne-stage__background throne-stage__background--active"[^>]*src="[^"]*background-evening\.webp"/
         );
     });
 
@@ -124,23 +124,23 @@ describe("Escenario del salón del trono", () => {
         );
 
         expect(html).toContain(
-            "background-morning-circus.png"
+            "background-morning-circus.webp"
         );
 
         expect(html).toContain(
-            "background-evening-circus.png"
+            "background-evening-circus.webp"
         );
 
         expect(html).toContain(
-            "background-night-circus.png"
+            "background-night-circus.webp"
         );
 
         expect(html).toMatch(
-            /class="throne-stage__background throne-stage__background--active"[^>]*src="[^"]*background-evening-circus\.png"/
+            /class="throne-stage__background throne-stage__background--active"[^>]*src="[^"]*background-evening-circus\.webp"/
         );
 
         expect(html).toMatch(
-            /class="character character--monarch character--monarch--active"[^>]*src="[^"]*queen-throne-pose-2\.png"/
+            /class="character character--monarch character--monarch--active"[^>]*src="[^"]*queen-throne-pose-2\.webp"/
         );
 
         expect(html).not.toContain(

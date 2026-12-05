@@ -23,7 +23,7 @@ describe("Pantalla de introducción", () => {
         );
 
         expect(html).toContain(
-            "/assets/ui/coronation-king.png"
+            "/assets/ui/coronation-king.webp"
         );
 
         expect(html).toContain(
@@ -31,7 +31,7 @@ describe("Pantalla de introducción", () => {
         );
 
         expect(html).not.toContain(
-            "coronation-queen.png"
+            "coronation-queen.webp"
         );
 
         expect(html).toContain(
@@ -45,7 +45,7 @@ describe("Pantalla de introducción", () => {
         expect(
             existsSync(
                 new URL(
-                    "../../../public/assets/ui/coronation-king.png",
+                    "../../../public/assets/ui/coronation-king.webp",
                     import.meta.url
                 )
             )
@@ -65,7 +65,7 @@ describe("Pantalla de introducción", () => {
         );
 
         expect(html).toContain(
-            "/assets/ui/coronation-queen.png"
+            "/assets/ui/coronation-queen.webp"
         );
 
         expect(html).toContain(
@@ -73,7 +73,7 @@ describe("Pantalla de introducción", () => {
         );
 
         expect(html).not.toContain(
-            "coronation-king.png"
+            "coronation-king.webp"
         );
 
         expect(html).toContain(
@@ -87,7 +87,7 @@ describe("Pantalla de introducción", () => {
         expect(
             existsSync(
                 new URL(
-                    "../../../public/assets/ui/coronation-queen.png",
+                    "../../../public/assets/ui/coronation-queen.webp",
                     import.meta.url
                 )
             )

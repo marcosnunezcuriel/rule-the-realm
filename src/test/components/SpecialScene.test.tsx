@@ -28,7 +28,7 @@ function renderJoust(
             sceneId={scene.id}
             background={scene.background}
             visitorPhase={visitorPhase}
-            visitorImage="/assets/characters/commoners/knight-champion.png"
+            visitorImage="/assets/characters/commoners/knight-champion.webp"
             visitorName="Caballero campeón"
             visitorKey="2.1"
             onVisitorAnimationEnd={() => {}}
@@ -42,32 +42,32 @@ describe("Escenario de la justa", () => {
     it("muestra el fondo del rey sin su hermano", () => {
         expect(
             renderJoust("king", false)
-        ).toContain("joust-king.png");
+        ).toContain("joust-king.webp");
     });
 
     it("muestra el fondo del rey con su hermano", () => {
         expect(
             renderJoust("king", true)
-        ).toContain("joust-king-2.png");
+        ).toContain("joust-king-2.webp");
     });
 
     it("muestra el fondo de la reina sin su hermano", () => {
         expect(
             renderJoust("queen", false)
-        ).toContain("joust-queen.png");
+        ).toContain("joust-queen.webp");
     });
 
     it("muestra el fondo de la reina con su hermano", () => {
         expect(
             renderJoust("queen", true)
-        ).toContain("joust-queen-2.png");
+        ).toContain("joust-queen-2.webp");
     });
 
     it("muestra al caballero campeón", () => {
         const html = renderJoust("king", false);
 
         expect(html).toContain(
-            "knight-champion.png"
+            "knight-champion.webp"
         );
 
         expect(html).toContain(
@@ -90,7 +90,7 @@ describe("Escenario de la justa", () => {
     it("oculta al caballero durante la espera", () => {
         expect(
             renderJoust("king", false, "waiting")
-        ).not.toContain("knight-champion.png");
+        ).not.toContain("knight-champion.webp");
     });
 
     it("no añade un sprite independiente del monarca", () => {

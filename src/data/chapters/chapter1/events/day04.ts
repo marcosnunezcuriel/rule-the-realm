@@ -9,7 +9,7 @@ export const day04Events: GameEvent[] = [
         day: 4,
         order: 1,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/cartographer.png",
+        image: "/assets/characters/commoners/cartographer.webp",
         dialogue: {
             speaker: "Cartógrafo",
             introduction: [
@@ -50,7 +50,7 @@ export const day04Events: GameEvent[] = [
         day: 4,
         order: 2,
         requiresUnlock: true,
-        image: "/assets/characters/religious/grand-inquisitor.png",
+        image: "/assets/characters/religious/grand-inquisitor.webp",
         dialogue: {
             speaker: "Gran Inquisidor",
             introduction: [
@@ -85,7 +85,7 @@ export const day04Events: GameEvent[] = [
         id: "23",
         day: 4,
         order: 3,
-        image: "/assets/characters/courtiers/court-painter.png",
+        image: "/assets/characters/courtiers/court-painter.webp",
         dialogue: {
             speaker: "Pintor de la corte",
             introduction: [
@@ -118,7 +118,7 @@ export const day04Events: GameEvent[] = [
         id: "24",
         day: 4,
         order: 4,
-        image: "/assets/characters/courtiers/court-musician.png",
+        image: "/assets/characters/courtiers/court-musician.webp",
         dialogue: {
             speaker: "Músico de la corte",
             introduction: [
@@ -154,7 +154,7 @@ export const day04Events: GameEvent[] = [
         id: "25",
         day: 4,
         order: 5,
-        image: "/assets/characters/criminals/thief.png",
+        image: "/assets/characters/criminals/thief.webp",
         dialogue: {
             speaker: "Ladrón",
             introduction: [
@@ -187,7 +187,7 @@ export const day04Events: GameEvent[] = [
         id: "26",
         day: 4,
         order: 6,
-        image: "/assets/characters/army/master-horse.png",
+        image: "/assets/characters/army/master-horse.webp",
         dialogue: {
             speaker: "Caballerizo mayor",
             introduction: [
@@ -217,7 +217,7 @@ export const day04Events: GameEvent[] = [
         id: "27",
         day: 4,
         order: 7,
-        image: "/assets/characters/army/commander-royal-guard.png",
+        image: "/assets/characters/army/commander-royal-guard.webp",
         dialogue: {
             speaker: "Comandante de la Guardia Real",
             introduction: [
@@ -249,7 +249,7 @@ export const day04Events: GameEvent[] = [
         id: "28",
         day: 4,
         order: 8,
-        image: "/assets/characters/religious/copyist-monk.png",
+        image: "/assets/characters/religious/copyist-monk.webp",
         dialogue: {
             speaker: "Monje copista",
             introduction: [

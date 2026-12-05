@@ -14,12 +14,12 @@ type WelcomeIntroductionProps = {
 // Ilustraciones de la coronación según el protagonista.
 const coronationIllustrations = {
     king: {
-        image: "/assets/ui/coronation-king.png",
+        image: "/assets/ui/coronation-king.webp",
         alt: "Coronación del rey de Astaria",
     },
 
     queen: {
-        image: "/assets/ui/coronation-queen.png",
+        image: "/assets/ui/coronation-queen.webp",
         alt: "Coronación de la reina de Astaria",
     },
 };

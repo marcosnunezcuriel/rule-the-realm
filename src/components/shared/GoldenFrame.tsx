@@ -26,7 +26,7 @@ function GoldenFrame({
             {/* Marco dorado por encima de la imagen */}
             <img
                 className="golden-frame__ornament"
-                src={assetUrl("/assets/ui/golden-frame.png")}
+                src={assetUrl("/assets/ui/golden-frame.webp")}
                 alt=""
                 aria-hidden="true"
                 draggable={false}

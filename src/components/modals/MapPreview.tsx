@@ -9,7 +9,7 @@ type ExpandedMapProps = {
 };
 
 const MAP_IMAGE =
-    "/assets/ui/astaria-map.png";
+    "/assets/ui/astaria-map.webp";
 
 // Ventana ampliada del mapa.
 function ExpandedMap({

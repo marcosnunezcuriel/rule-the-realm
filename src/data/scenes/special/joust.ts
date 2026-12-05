@@ -3,8 +3,8 @@ import type { SpecialSceneDefinition } from "../../../types/scene";
 // Configuración visual del torneo de la coronación.
 export const joustScene: SpecialSceneDefinition = {
     backgrounds: {
-        king: "/assets/backgrounds/joust-king.png",
-        queen: "/assets/backgrounds/joust-queen.png",
+        king: "/assets/backgrounds/joust-king.webp",
+        queen: "/assets/backgrounds/joust-queen.webp",
     },
 
     variants: [
@@ -14,8 +14,8 @@ export const joustScene: SpecialSceneDefinition = {
             ],
 
             backgrounds: {
-                king: "/assets/backgrounds/joust-king-2.png",
-                queen: "/assets/backgrounds/joust-queen-2.png",
+                king: "/assets/backgrounds/joust-king-2.webp",
+                queen: "/assets/backgrounds/joust-queen-2.webp",
             },
         },
     ],

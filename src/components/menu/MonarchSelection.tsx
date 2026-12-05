@@ -15,12 +15,12 @@ const options = [
     {
         role: "king",
         title: "Rey",
-        image: "/assets/characters/royalty/king-throne-pose-1.png",
+        image: "/assets/characters/royalty/king-throne-pose-1.webp",
     },
     {
         role: "queen",
         title: "Reina",
-        image: "/assets/characters/royalty/queen-throne-pose-1.png",
+        image: "/assets/characters/royalty/queen-throne-pose-1.webp",
     },
 ] as const;
 

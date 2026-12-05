@@ -9,7 +9,7 @@ export const day02Events: GameEvent[] = [
         day: 2,
         order: 2,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/tavern-keeper.png",
+        image: "/assets/characters/commoners/tavern-keeper.webp",
         dialogue: {
             speaker: "Tabernera",
             introduction: [
@@ -38,7 +38,7 @@ export const day02Events: GameEvent[] = [
         id: "11",
         day: 2,
         order: 3,
-        image: "/assets/characters/courtiers/royal-advisor.png",
+        image: "/assets/characters/courtiers/royal-advisor.webp",
         dialogue: {
             speaker: "Consejera Real",
             introduction: [
@@ -74,7 +74,7 @@ export const day02Events: GameEvent[] = [
         id: "12",
         day: 2,
         order: 4,
-        image: "/assets/characters/commoners/cartographer.png",
+        image: "/assets/characters/commoners/cartographer.webp",
         dialogue: {
             speaker: "Cartógrafo",
             introduction: [
@@ -107,7 +107,7 @@ export const day02Events: GameEvent[] = [
         id: "13",
         day: 2,
         order: 5,
-        image: "/assets/characters/commoners/beggar.png",
+        image: "/assets/characters/commoners/beggar.webp",
         dialogue: {
             speaker: "Mendigo",
             introduction: [
@@ -137,7 +137,7 @@ export const day02Events: GameEvent[] = [
         id: "14",
         day: 2,
         order: 6,
-        image: "/assets/characters/courtiers/tax-collector.png",
+        image: "/assets/characters/courtiers/tax-collector.webp",
         dialogue: {
             speaker: "Recaudador de impuestos",
             introduction: [
@@ -172,7 +172,7 @@ export const day02Events: GameEvent[] = [
         id: "15",
         day: 2,
         order: 7,
-        image: "/assets/characters/commoners/baker.png",
+        image: "/assets/characters/commoners/baker.webp",
         dialogue: {
             speaker: "Panadero",
             introduction: [
@@ -206,7 +206,7 @@ export const day02Events: GameEvent[] = [
         id: "16",
         day: 2,
         order: 8,
-        image: "/assets/characters/courtiers/royal-herald.png",
+        image: "/assets/characters/courtiers/royal-herald.webp",
         dialogue: {
             speaker: "Heraldo Real",
             introduction: [

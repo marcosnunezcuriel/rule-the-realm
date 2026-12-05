@@ -8,7 +8,7 @@ export const day06Events: GameEvent[] = [
         id: "35",
         day: 6,
         order: 1,
-        image: "/assets/characters/commoners/fisherman.png",
+        image: "/assets/characters/commoners/fisherman.webp",
         dialogue: {
             speaker: "Pescador",
             introduction: [
@@ -49,7 +49,7 @@ export const day06Events: GameEvent[] = [
         day: 6,
         order: 2,
         requiresUnlock: true,
-        image: "/assets/characters/commoners/miner.png",
+        image: "/assets/characters/commoners/miner.webp",
         dialogue: {
             speaker: "Minero",
             introduction: [
@@ -85,7 +85,7 @@ export const day06Events: GameEvent[] = [
         day: 6,
         order: 3,
         requiresUnlock: true,
-        image: "/assets/characters/courtiers/court-painter.png",
+        image: "/assets/characters/courtiers/court-painter.webp",
         dialogue: {
             speaker: "Pintor de la corte",
             introduction: [
@@ -110,7 +110,7 @@ export const day06Events: GameEvent[] = [
         day: 6,
         order: 4,
         requiresUnlock: true,
-        image: "/assets/characters/courtiers/court-musician.png",
+        image: "/assets/characters/courtiers/court-musician.webp",
         dialogue: {
             speaker: "Músico de la corte",
             introduction: [
@@ -136,7 +136,7 @@ export const day06Events: GameEvent[] = [
         day: 6,
         order: 5,
         requiresUnlock: true,
-        image: "/assets/characters/criminals/bounty-hunter.png",
+        image: "/assets/characters/criminals/bounty-hunter.webp",
         dialogue: {
             speaker: "Cazarrecompensas",
             introduction: [
@@ -165,7 +165,7 @@ export const day06Events: GameEvent[] = [
         id: "36",
         day: 6,
         order: 6,
-        image: "/assets/characters/foreigners/grand-vizier.png",
+        image: "/assets/characters/foreigners/grand-vizier.webp",
         dialogue: {
             speaker: "Primer visir",
             introduction: [
@@ -200,7 +200,7 @@ export const day06Events: GameEvent[] = [
         id: "37",
         day: 6,
         order: 7,
-        image: "/assets/characters/criminals/poacher.png",
+        image: "/assets/characters/criminals/poacher.webp",
         dialogue: {
             speaker: "Cazador furtivo",
             introduction: [
@@ -243,7 +243,7 @@ export const day06Events: GameEvent[] = [
         id: "38",
         day: 6,
         order: 8,
-        image: "/assets/characters/fantasy/witch.png",
+        image: "/assets/characters/fantasy/witch.webp",
         dialogue: {
             speaker: "Bruja",
             introduction: [
@@ -274,7 +274,7 @@ export const day06Events: GameEvent[] = [
         id: "39",
         day: 6,
         order: 9,
-        image: "/assets/characters/commoners/falconer.png",
+        image: "/assets/characters/commoners/falconer.webp",
         dialogue: {
             speaker: "Cetrero",
             introduction: [
@@ -305,7 +305,7 @@ export const day06Events: GameEvent[] = [
         id: "40",
         day: 6,
         order: 10,
-        image: "/assets/characters/army/grand-admiral-royal-fleet.png",
+        image: "/assets/characters/army/grand-admiral-royal-fleet.webp",
         dialogue: {
             speaker: "Gran Almirante de la Flota Real",
             introduction: [

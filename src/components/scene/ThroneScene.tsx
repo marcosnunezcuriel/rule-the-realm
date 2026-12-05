@@ -39,20 +39,20 @@ const monarchPoses: Record<
 > = {
     king: {
         morning:
-            "/assets/characters/royalty/king-throne-pose-1.png",
+            "/assets/characters/royalty/king-throne-pose-1.webp",
         evening:
-            "/assets/characters/royalty/king-throne-pose-2.png",
+            "/assets/characters/royalty/king-throne-pose-2.webp",
         night:
-            "/assets/characters/royalty/king-throne-pose-3.png",
+            "/assets/characters/royalty/king-throne-pose-3.webp",
     },
 
     queen: {
         morning:
-            "/assets/characters/royalty/queen-throne-pose-1.png",
+            "/assets/characters/royalty/queen-throne-pose-1.webp",
         evening:
-            "/assets/characters/royalty/queen-throne-pose-2.png",
+            "/assets/characters/royalty/queen-throne-pose-2.webp",
         night:
-            "/assets/characters/royalty/queen-throne-pose-3.png",
+            "/assets/characters/royalty/queen-throne-pose-3.webp",
     },
 };
 
