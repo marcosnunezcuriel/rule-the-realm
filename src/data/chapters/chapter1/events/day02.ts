@@ -94,7 +94,7 @@ export const day02Events: GameEvent[] = [
             },
         },
         effects: {
-            yes: { gold: -30, prestige: 1 },
+            yes: { gold: -100, prestige: 1 },
             no: { prestige: -3 },
         },
         unlocks: {

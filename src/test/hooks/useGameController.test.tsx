@@ -70,7 +70,7 @@ const chapterRoutes = [
         ],
 
         finalStats: {
-            gold: 362,
+            gold: 292,
             prestige: 216,
             faith: 205,
             population: 185,
