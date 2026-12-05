@@ -232,7 +232,7 @@
         bottom: auto;
     }
 
-    .main-menu__items {
+    .main-menu__achievements.main-menu__items {
         grid-area: items;
     }
 
