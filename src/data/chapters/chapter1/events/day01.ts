@@ -202,7 +202,7 @@ export const day01Events: GameEvent[] = [
         id: "7",
         day: 1,
         order: 7,
-        image: "/assets/characters/nobles/maquis-firerock.webp",        
+        image: "/assets/characters/nobles/marquis-firerock.webp",        
         dialogue: {
             speaker: "Marqués de Rocafuego",
             introduction: [
