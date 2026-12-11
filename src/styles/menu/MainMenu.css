@@ -205,6 +205,37 @@
     bottom: calc(var(--space-7) + 3.5rem);
 }
 
+/* Acceso al álbum, encima del Tesoro Real. */
+.main-menu__album {
+    bottom: calc(var(--space-7) + 7rem);
+}
+
+.main-menu__album-badge {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    padding: 0 0.3rem;
+
+    color: var(--colour-white);
+    background-color: var(--colour-negative);
+    border: var(--border-thin) solid var(--colour-metal-light);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-13);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+
 /* Igualar la anchura de los botones de las colecciones */
 .main-menu__achievements:not(.main-menu__sound) {
     width: 13rem;

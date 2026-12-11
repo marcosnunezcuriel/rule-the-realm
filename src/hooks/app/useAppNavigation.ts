@@ -13,6 +13,7 @@ type AppView =
     | "menu"
     | "achievements"
     | "items"
+    | "album"
     | "choose-monarch"
     | "intro"
     | "game";

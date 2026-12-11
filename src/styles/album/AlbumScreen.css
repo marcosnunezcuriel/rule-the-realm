@@ -1,0 +1,190 @@
+/* Pantalla permanente del álbum de Astaria. */
+.album-screen {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 0;
+    padding: var(--space-6) var(--space-8);
+    overflow: auto;
+
+    color: var(--colour-metal-light);
+    background-color: var(--colour-background);
+    background-image: var(--texture-leather);
+}
+
+.album-screen__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.album-screen__title {
+    flex: 0 0 auto;
+    text-align: center;
+}
+
+.album-screen__title h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.album-screen__collection {
+    margin: var(--space-1) 0 0;
+    color: var(--colour-metal-light);
+    font-family: var(--font-display);
+    font-size: var(--font-size-16);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Los dos extremos equilibran el encabezado en escritorio. */
+.album-screen__back {
+    flex: 1 1 0;
+    min-width: max-content;
+}
+
+.album-screen__toolbar-actions {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    min-width: min(100%, 18rem);
+}
+
+/* Igualar la altura de los botones de canje y apertura. */
+.album-screen .album-screen__toolbar-actions > button.realm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.375rem;
+}
+
+.album-screen__redeem {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.album-screen button.realm-button {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+}
+
+.album-screen button:disabled {
+    opacity: var(--opacity-disabled);
+}
+
+.album-screen__open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+/* El contador sustituye al indicador de sobres del antiguo panel. */
+.album-screen__pack-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.4rem;
+    min-height: 1.4rem;
+    padding: 0 0.3rem;
+    border-radius: 1rem;
+    background-color: var(--colour-negative);
+    color: var(--colour-white);
+    font-size: var(--font-size-13);
+    font-variant-numeric: tabular-nums;
+}
+
+.album-screen__open img {
+    display: block;
+    width: 1.5rem;
+    height: 2.25rem;
+    object-fit: contain;
+}
+
+.album-screen__book {
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+}
+
+.album-screen__cover {
+    display: block;
+    width: auto;
+    max-width: min(100%, 30rem);
+    height: clamp(15rem, 49dvh, 32rem);
+    object-fit: contain;
+    filter: drop-shadow(0 0.6rem 1rem var(--colour-shadow-45));
+}
+
+.album-screen__error,
+.album-screen__unavailable {
+    width: min(100%, 42rem);
+    padding: var(--space-4);
+    text-align: center;
+}
+
+.album-screen__error {
+    margin: 0;
+    color: var(--colour-modifier-removed-text);
+    background-color: var(--colour-modifier-removed-background);
+    border: 1px solid var(--colour-negative);
+}
+
+/* Vista provisional de resultados, hasta implementar el sobre animado. */
+.album-screen__opening {
+    width: min(100%, 78rem);
+    text-align: center;
+}
+
+.album-screen__opening h2 {
+    margin: 0;
+    font-family: var(--font-display);
+}
+
+.album-screen__opening-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-5) 0;
+}
+
+.album-screen__opening-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.album-screen__new-card {
+    color: var(--colour-modifier-added-background);
+}
+
+.album-screen__duplicate-card {
+    color: var(--colour-metal-light);
+}
+
+/* Botones de la pantalla de apertura de sobres. */
+.album-screen__actions {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.album-screen__actions > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

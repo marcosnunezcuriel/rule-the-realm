@@ -127,7 +127,7 @@
         grid-template-areas:
             "map map"
             "panel panel"
-            "sound sound"
+            "sound album"
             "achievements items"
             "credit credit";
 
@@ -234,6 +234,32 @@
 
     .main-menu__achievements.main-menu__items {
         grid-area: items;
+    }
+
+    .main-menu__achievements.main-menu__album {
+        grid-area: album;
+        position: relative;
+    }
+
+    /* Álbum de Astaria */
+
+    .album-screen {
+        padding: var(--space-4);
+    }
+
+    .album-screen__toolbar {
+        flex-wrap: wrap;
+    }
+
+    .album-screen__title {
+        order: -1;
+        flex-basis: 100%;
+        width: 100%;
+        text-align: center;
+    }
+
+    .album-screen__opening-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     }
 
     .main-menu__achievements {

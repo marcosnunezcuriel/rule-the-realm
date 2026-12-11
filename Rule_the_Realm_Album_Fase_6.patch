@@ -1,0 +1,975 @@
+diff --git a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,6 +1,7 @@
+ // Coordina la navegación, las preferencias de sonido y las notificaciones de la aplicación.
+ 
+ import AchievementsScreen from "./components/menu/AchievementsScreen";
++import AlbumScreen from "./components/album/AlbumScreen";
+ import MainMenu from "./components/menu/MainMenu";
+ import MonarchSelection from "./components/menu/MonarchSelection";
+ import SoundPanel from "./components/modals/SoundPanel";
+@@ -67,10 +68,13 @@
+                         onItems={() => {
+                             navigation.navigateTo("items");
+                         }}
++                        onAlbum={() => {
++                            navigation.navigateTo("album");
++                        }}
+                         onSoundSettings={
+                             audio.openSoundPanel
+                         }
+                         onConfirmNewGame={
+                             navigation.confirmStartNewGame
+                         }
+                         onCancelNewGame={
+@@ -97,7 +101,16 @@
+                     />
+                 );
+ 
++            case "album":
++                return (
++                    <AlbumScreen
++                        onBack={() => {
++                            navigation.navigateTo("menu");
++                        }}
++                    />
++                );
++
+             case "choose-monarch":
+                 return (
+                     <MonarchSelection
+                         onChoose={
+diff --git a/src/hooks/app/useAppNavigation.ts b/src/hooks/app/useAppNavigation.ts
+--- a/src/hooks/app/useAppNavigation.ts
++++ b/src/hooks/app/useAppNavigation.ts
+@@ -12,8 +12,9 @@
+ type AppView =
+     | "menu"
+     | "achievements"
+     | "items"
++    | "album"
+     | "choose-monarch"
+     | "intro"
+     | "game";
+ 
+diff --git a/src/components/menu/MainMenu.tsx b/src/components/menu/MainMenu.tsx
+--- a/src/components/menu/MainMenu.tsx
++++ b/src/components/menu/MainMenu.tsx
+@@ -1,6 +1,7 @@
+ // Representa el menú principal y los accesos a las opciones de la aplicación.
+ 
++import AlbumMenuButton from "./AlbumMenuButton";
+ import MapPreview from "../modals/MapPreview";
+ import NewGameConfirmation from "../modals/NewGameConfirmation";
+ 
+ import { assetUrl } from "../../utils/assetUrl";
+@@ -15,8 +16,9 @@
+     onConfirmNewGame: () => void;
+     onCancelNewGame: () => void;
+     onAchievements: () => void;
+     onItems: () => void;
++    onAlbum: () => void;
+     onSoundSettings: () => void;
+ };
+ 
+ function MainMenu({
+@@ -27,8 +29,9 @@
+     onConfirmNewGame,
+     onCancelNewGame,
+     onAchievements,
+     onItems,
++    onAlbum,
+     onSoundSettings,
+ }: MainMenuProps) {
+ 
+     return (
+@@ -105,7 +108,10 @@
+                 Sonido
+             </button>
+ 
++            {/* Botón del álbum de cromos */}
++            <AlbumMenuButton onOpen={onAlbum} />
++
+             {/* Botón de objetos */}
+             <button
+                 type="button"
+                 className="main-menu__achievements main-menu__items realm-button realm-button--display realm-button--hover"
+diff --git a/src/styles/menu/MainMenu.css b/src/styles/menu/MainMenu.css
+--- a/src/styles/menu/MainMenu.css
++++ b/src/styles/menu/MainMenu.css
+@@ -205,7 +205,38 @@
+     bottom: calc(var(--space-7) + 3.5rem);
+ }
+ 
++/* Acceso al álbum, encima del Tesoro Real. */
++.main-menu__album {
++    bottom: calc(var(--space-7) + 7rem);
++}
++
++.main-menu__album-badge {
++    position: absolute;
++    top: -0.5rem;
++    right: -0.5rem;
++
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    min-width: 1.5rem;
++    min-height: 1.5rem;
++    padding: 0 0.3rem;
++
++    color: var(--colour-white);
++    background-color: var(--colour-negative);
++    border: var(--border-thin) solid var(--colour-metal-light);
++    border-radius: 1rem;
++    box-shadow: var(--shadow-card);
++
++    font-family: var(--font-body);
++    font-size: var(--font-size-13);
++    font-weight: var(--font-weight-bold);
++    line-height: 1;
++    letter-spacing: 0;
++    font-variant-numeric: tabular-nums;
++}
++
+ /* Igualar la anchura de los botones de las colecciones */
+ .main-menu__achievements:not(.main-menu__sound) {
+     width: 13rem;
+ 
+diff --git a/src/styles/base/responsive.css b/src/styles/base/responsive.css
+--- a/src/styles/base/responsive.css
++++ b/src/styles/base/responsive.css
+@@ -127,8 +127,8 @@
+         grid-template-areas:
+             "map map"
+             "panel panel"
+-            "sound sound"
++            "sound album"
+             "achievements items"
+             "credit credit";
+ 
+         align-content: start;
+@@ -232,9 +232,35 @@
+         bottom: auto;
+     }
+ 
+     .main-menu__achievements.main-menu__items {
+         grid-area: items;
+     }
++
++    .main-menu__achievements.main-menu__album {
++        grid-area: album;
++        position: relative;
++    }
++
++    /* Álbum de Astaria */
++
++    .album-screen {
++        padding: var(--space-4);
++    }
++
++    .album-screen__toolbar {
++        flex-wrap: wrap;
++    }
++
++    .album-screen__title {
++        order: -1;
++        flex-basis: 100%;
++        width: 100%;
++        text-align: center;
++    }
++
++    .album-screen__opening-grid {
++        grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
++    }
+ 
+     .main-menu__achievements {
+         justify-content: center;
+diff --git a/src/components/album/AlbumOpeningPreview.tsx b/src/components/album/AlbumOpeningPreview.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/album/AlbumOpeningPreview.tsx
+@@ -0,0 +1,81 @@
++import CollectibleCard from "./CollectibleCard";
++
++import { getCardById } from "../../data/album/cardDefinitions";
++import { getPendingOpeningResults } from "../../game/album/getCardPackResults";
++import type { AlbumProgress } from "../../types/albumProgress";
++
++type AlbumOpeningPreviewProps = {
++    album: AlbumProgress;
++    onFinish: (openingId: string) => void;
++    onBack: () => void;
++};
++
++// Vista provisional: la secuencia animada la sustituirá en las fases 8 a 10.
++function AlbumOpeningPreview({
++    album,
++    onFinish,
++    onBack,
++}: AlbumOpeningPreviewProps) {
++    const opening = album.pendingOpening;
++
++    if (opening === null) {
++        return null;
++    }
++
++    const results = getPendingOpeningResults(album);
++
++    return (
++        <section className="album-screen__opening" aria-label="Contenido del sobre">
++            <h2>Cromos del sobre</h2>
++            <p>
++                {results.filter((result) => result.isNew).length} nuevos · {results.reduce(
++                    (total, result) => total + result.duplicatePoints,
++                    0
++                )} puntos de repetidos
++            </p>
++
++            <div className="album-screen__opening-grid">
++                {results.map((result) => {
++                    const card = getCardById(result.cardId);
++
++                    if (card === undefined) {
++                        return null;
++                    }
++
++                    return (
++                        <div key={card.id} className="album-screen__opening-card">
++                            <CollectibleCard card={card} loading="eager" />
++                            <strong className={result.isNew
++                                ? "album-screen__new-card"
++                                : "album-screen__duplicate-card"}
++                            >
++                                {result.isNew
++                                    ? "¡Nuevo!"
++                                    : `Repetido · +${result.duplicatePoints} puntos`}
++                            </strong>
++                        </div>
++                    );
++                })}
++            </div>
++
++            <div className="album-screen__actions">
++                <button
++                    type="button"
++                    className="realm-button realm-button--hover realm-button--display"
++                    onClick={() => onFinish(opening.id)}
++                >
++                    Guardar cromos
++                </button>
++                <button
++                    type="button"
++                    className="realm-button realm-button--hover"
++                    onClick={onBack}
++                >
++                    Volver al álbum
++                </button>
++            </div>
++        </section>
++    );
++}
++
++export default AlbumOpeningPreview;
+diff --git a/src/components/album/AlbumScreen.tsx b/src/components/album/AlbumScreen.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/album/AlbumScreen.tsx
+@@ -0,0 +1,146 @@
++import { useState } from "react";
++
++import AlbumOpeningPreview from "./AlbumOpeningPreview";
++import { albumRules } from "../../data/album/albumRules";
++import { cards } from "../../data/album/cardDefinitions";
++import { useAlbumProgress } from "../../hooks/album/useAlbumProgress";
++import { assetUrl } from "../../utils/assetUrl";
++
++import "../../styles/album/AlbumScreen.css";
++
++type AlbumScreenProps = {
++    onBack: () => void;
++};
++
++const ALBUM_COVER = "/assets/album/book/album-cover.webp";
++const PACK_IMAGE = "/assets/album/card-pack/card-pack-closed.webp";
++
++// Pantalla permanente del álbum; no depende de la partida activa.
++function AlbumScreen({ onBack }: AlbumScreenProps) {
++    const progress = useAlbumProgress();
++    const [showOpening, setShowOpening] = useState(false);
++    const album = progress.result.status === "ready"
++        ? progress.result.album
++        : null;
++    const cost = albumRules.duplicateRedemptionCost;
++    const openingVisible = showOpening && album?.pendingOpening != null;
++
++    function handleOpen() {
++        if (progress.openPack()) {
++            setShowOpening(true);
++        }
++    }
++
++    function handleFinish(openingId: string) {
++        if (progress.finishOpening(openingId)) {
++            setShowOpening(false);
++        }
++    }
++
++    return (
++        <main className="album-screen">
++            <header className="album-screen__toolbar">
++                <button
++                    type="button"
++                    className="realm-button realm-button--hover"
++                    onClick={onBack}
++                >
++                    Volver al menú
++                </button>
++
++                <h1 className="album-screen__title">Álbum de Astaria</h1>
++
++                <button
++                    type="button"
++                    className="album-screen__open realm-button realm-button--hover realm-button--display"
++                    disabled={album === null || openingVisible || (
++                        album.pendingPacks === 0 && album.pendingOpening === null
++                    )}
++                    onClick={handleOpen}
++                >
++                    <img src={assetUrl(PACK_IMAGE)} alt="" draggable={false} />
++                    {album?.pendingOpening
++                        ? "Reanudar apertura"
++                        : "Abrir sobres"}
++                </button>
++            </header>
++
++            {progress.error !== null && (
++                <p className="album-screen__error" role="alert">
++                    {progress.error}
++                </p>
++            )}
++
++            {album === null ? (
++                <section className="album-screen__unavailable realm-panel" role="alert">
++                    <h2>No se puede recuperar el álbum</h2>
++                    <p>Los datos guardados no se han borrado. Vuelve a intentar la lectura.</p>
++                    <button
++                        type="button"
++                        className="realm-button realm-button--hover"
++                        onClick={progress.reload}
++                    >
++                        Reintentar
++                    </button>
++                </section>
++            ) : openingVisible ? (
++                <AlbumOpeningPreview
++                    album={album}
++                    onFinish={handleFinish}
++                    onBack={() => setShowOpening(false)}
++                />
++            ) : (
++                <>
++                    <div className="album-screen__book">
++                        <img
++                            className="album-screen__cover"
++                            src={assetUrl(ALBUM_COVER)}
++                            alt="Portada del álbum de Astaria"
++                            draggable={false}
++                        />
++                    </div>
++
++                    <section className="album-screen__progress realm-panel" aria-label="Progreso del álbum">
++                        <div className="album-screen__counters" aria-live="polite">
++                            <p>
++                                Cromos conseguidos
++                                <strong>{album.collectedCardIds.length} / {cards.length}</strong>
++                            </p>
++                            <p>
++                                Sobres pendientes
++                                <strong>{album.pendingPacks}</strong>
++                            </p>
++                            <p>
++                                Puntos de repetidos
++                                <strong>{album.duplicatePoints}</strong>
++                            </p>
++                        </div>
++                        <progress
++                            className="album-screen__progress-bar"
++                            value={album.collectedCardIds.length}
++                            max={cards.length}
++                            aria-label="Colección completada"
++                        />
++                        <div className="album-screen__actions">
++                            <button
++                                type="button"
++                                className="realm-button realm-button--hover realm-button--display"
++                                disabled={album.duplicatePoints < cost}
++                                onClick={progress.redeemPack}
++                            >
++                                Canjear {cost} puntos por un sobre
++                            </button>
++                        </div>
++                        <p className="album-screen__hint">
++                            {album.pendingOpening !== null
++                                ? "Tienes una apertura pendiente. Puedes reanudarla cuando quieras."
++                                : `Puedes canjear ${Math.floor(album.duplicatePoints / cost)} sobres.`}
++                        </p>
++                    </section>
++                </>
++            )}
++        </main>
++    );
++}
++
++export default AlbumScreen;
+diff --git a/src/components/menu/AlbumMenuButton.tsx b/src/components/menu/AlbumMenuButton.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/menu/AlbumMenuButton.tsx
+@@ -0,0 +1,50 @@
++import { useState } from "react";
++
++import { loadAlbum } from "../../storage/albumStorage";
++
++type AlbumMenuButtonProps = {
++    onOpen: () => void;
++};
++
++// Al volver al menú se recupera el saldo más reciente del álbum.
++function AlbumMenuButton({ onOpen }: AlbumMenuButtonProps) {
++    const [result] = useState(loadAlbum);
++    const pendingPacks = result.status === "ready"
++        ? result.album.pendingPacks
++        : 0;
++
++    return (
++        <button
++            type="button"
++            className="main-menu__achievements main-menu__album realm-button realm-button--display realm-button--hover"
++            onClick={onOpen}
++            aria-label={pendingPacks > 0
++                ? `Álbum: ${pendingPacks} sobres pendientes`
++                : "Álbum"}
++        >
++            <svg
++                viewBox="0 0 24 24"
++                fill="none"
++                stroke="currentColor"
++                strokeWidth="1.8"
++                strokeLinecap="round"
++                strokeLinejoin="round"
++                aria-hidden="true"
++            >
++                <path d="M12 5C9 3 5 3 3 4v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1ZM12 5v15" />
++            </svg>
++            Álbum
++
++            {pendingPacks > 0 && (
++                <span
++                    className="main-menu__album-badge"
++                    aria-hidden="true"
++                >
++                    {pendingPacks}
++                </span>
++            )}
++        </button>
++    );
++}
++
++export default AlbumMenuButton;
+diff --git a/src/hooks/album/useAlbumProgress.ts b/src/hooks/album/useAlbumProgress.ts
+new file mode 100644
+--- /dev/null
++++ b/src/hooks/album/useAlbumProgress.ts
+@@ -0,0 +1,57 @@
++import { useState } from "react";
++
++import {
++    completeCardPackOpening,
++    redeemDuplicatePoints,
++    startCardPackOpening,
++} from "../../game/album/albumActions";
++import {
++    loadAlbum,
++    type AlbumUpdateResult,
++} from "../../storage/albumStorage";
++
++// Las acciones siempre leen el estado persistido antes de modificarlo.
++export function useAlbumProgress() {
++    const [result, setResult] = useState(loadAlbum);
++    const [error, setError] = useState<string | null>(null);
++
++    function applyResult(update: AlbumUpdateResult): boolean {
++        if (update.status === "unavailable") {
++            setError("No se pudo actualizar el álbum. El progreso guardado no se ha sobrescrito.");
++            return false;
++        }
++
++        setResult({ status: "ready", album: update.album });
++        setError(null);
++        return true;
++    }
++
++    function openPack(): boolean {
++        const update = startCardPackOpening();
++        return applyResult(update) &&
++            update.status !== "unavailable" &&
++            update.album.pendingOpening !== null;
++    }
++
++    function finishOpening(openingId: string): boolean {
++        return applyResult(completeCardPackOpening(openingId));
++    }
++
++    function redeemPack(): void {
++        applyResult(redeemDuplicatePoints());
++    }
++
++    function reload(): void {
++        setResult(loadAlbum());
++        setError(null);
++    }
++
++    return {
++        result,
++        error,
++        openPack,
++        finishOpening,
++        redeemPack,
++        reload,
++    };
++}
+diff --git a/src/styles/album/AlbumScreen.css b/src/styles/album/AlbumScreen.css
+new file mode 100644
+--- /dev/null
++++ b/src/styles/album/AlbumScreen.css
+@@ -0,0 +1,166 @@
++/* Pantalla permanente del álbum de Astaria. */
++.album-screen {
++    display: flex;
++    flex: 1;
++    flex-direction: column;
++    align-items: center;
++    gap: var(--space-4);
++    min-height: 0;
++    padding: var(--space-6) var(--space-8);
++    overflow: auto;
++
++    color: var(--colour-metal-light);
++    background-color: var(--colour-background);
++    background-image: var(--texture-leather);
++}
++
++.album-screen__toolbar {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: var(--space-3);
++    width: 100%;
++    flex-shrink: 0;
++}
++
++.album-screen__title {
++    flex: 1;
++    margin: 0;
++    text-align: center;
++    font-family: var(--font-display);
++    font-size: clamp(1.5rem, 3vw, 2.25rem);
++}
++
++.album-screen button.realm-button {
++    min-height: 2.75rem;
++    padding: var(--space-2) var(--space-4);
++}
++
++.album-screen button:disabled {
++    opacity: var(--opacity-disabled);
++}
++
++.album-screen__open {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    gap: var(--space-2);
++}
++
++.album-screen__open img {
++    display: block;
++    width: 1.5rem;
++    height: 2.25rem;
++    object-fit: contain;
++}
++
++.album-screen__book {
++    display: flex;
++    flex: 1 0 auto;
++    justify-content: center;
++    align-items: center;
++    width: 100%;
++    min-height: 0;
++}
++
++.album-screen__cover {
++    display: block;
++    width: auto;
++    max-width: min(100%, 30rem);
++    height: clamp(15rem, 49dvh, 32rem);
++    object-fit: contain;
++    filter: drop-shadow(0 0.6rem 1rem var(--colour-shadow-45));
++}
++
++.album-screen__progress {
++    width: min(100%, 42rem);
++    flex-shrink: 0;
++    padding: var(--space-4);
++    text-align: center;
++}
++
++.album-screen__counters {
++    display: grid;
++    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
++    gap: var(--space-2);
++}
++
++.album-screen__counters p {
++    margin: 0;
++    color: var(--colour-text-muted);
++}
++
++.album-screen__counters strong {
++    display: block;
++    color: var(--colour-gold);
++    font-family: var(--font-display);
++    font-size: var(--font-size-22);
++    font-variant-numeric: tabular-nums;
++}
++
++.album-screen__progress-bar {
++    display: block;
++    width: 100%;
++    height: 0.8rem;
++    margin: var(--space-3) 0;
++    accent-color: var(--colour-metal-dark);
++}
++
++.album-screen__actions {
++    display: flex;
++    justify-content: center;
++    flex-wrap: wrap;
++    gap: var(--space-3);
++}
++
++.album-screen__hint {
++    margin: var(--space-2) 0 0;
++    color: var(--colour-text-muted);
++}
++
++.album-screen__error,
++.album-screen__unavailable {
++    width: min(100%, 42rem);
++    padding: var(--space-4);
++    text-align: center;
++}
++
++.album-screen__error {
++    margin: 0;
++    color: var(--colour-modifier-removed-text);
++    background-color: var(--colour-modifier-removed-background);
++    border: 1px solid var(--colour-negative);
++}
++
++/* Vista provisional de resultados, hasta implementar el sobre animado. */
++.album-screen__opening {
++    width: min(100%, 78rem);
++    text-align: center;
++}
++
++.album-screen__opening h2 {
++    margin: 0;
++    font-family: var(--font-display);
++}
++
++.album-screen__opening-grid {
++    display: grid;
++    grid-template-columns: repeat(5, minmax(0, 1fr));
++    gap: var(--space-3);
++    margin: var(--space-5) 0;
++}
++
++.album-screen__opening-card {
++    min-width: 0;
++    display: flex;
++    flex-direction: column;
++    gap: var(--space-2);
++}
++
++.album-screen__new-card {
++    color: var(--colour-modifier-added-background);
++}
++
++.album-screen__duplicate-card {
++    color: var(--colour-metal-light);
++}
+diff --git a/src/test/components/AlbumScreen.test.tsx b/src/test/components/AlbumScreen.test.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/test/components/AlbumScreen.test.tsx
+@@ -0,0 +1,257 @@
++// @vitest-environment jsdom
++
++import { act } from "react";
++import { createRoot, type Root } from "react-dom/client";
++import {
++    afterEach,
++    beforeEach,
++    describe,
++    expect,
++    it,
++    vi,
++} from "vitest";
++
++import App from "../../App";
++import AlbumScreen from "../../components/album/AlbumScreen";
++import AlbumMenuButton from "../../components/menu/AlbumMenuButton";
++import { cards } from "../../data/album/cardDefinitions";
++import { grantCardPacks } from "../../game/album/albumActions";
++import {
++    ALBUM_KEY,
++    loadAlbum,
++    updateAlbum,
++} from "../../storage/albumStorage";
++import { loadGame, saveGame } from "../../storage/gameStorage";
++import type { AlbumProgress } from "../../types/albumProgress";
++import { createSave } from "../helpers/createSave";
++
++vi.mock("../../audio/soundEngine", () => ({
++    soundEngine: {
++        configure: vi.fn(),
++        unlock: vi.fn(),
++        playEffect: vi.fn(),
++        setAmbientActive: vi.fn(),
++    },
++}));
++
++let root: Root;
++let container: HTMLDivElement;
++
++function renderAlbum() {
++    act(() => {
++        root.render(<AlbumScreen onBack={() => {}} />);
++    });
++}
++
++function button(label: string): HTMLButtonElement {
++    const element = Array.from(container.querySelectorAll("button")).find(
++        (candidate) => candidate.textContent?.trim() === label
++    );
++
++    if (element === undefined) {
++        throw new Error(`Botón no encontrado: ${label}`);
++    }
++
++    return element;
++}
++
++function click(element: HTMLButtonElement) {
++    act(() => element.click());
++}
++
++function savedAlbum(): AlbumProgress {
++    const result = loadAlbum();
++
++    if (result.status !== "ready") {
++        throw new Error("No se puede leer el álbum de prueba.");
++    }
++
++    return result.album;
++}
++
++function finishNavigation() {
++    for (let index = 0; index < 2; index++) {
++        const overlay = container.querySelector(".fade-overlay--navigation");
++
++        if (overlay === null) {
++            throw new Error("No se encuentra el fundido de navegación.");
++        }
++
++        const event = new Event("transitionend", { bubbles: true });
++        Object.defineProperty(event, "propertyName", { value: "opacity" });
++
++        act(() => {
++            overlay.dispatchEvent(event);
++        });
++    }
++}
++
++// El contenido del sobre pendiente permite probar el canje de forma determinista.
++function prepareOpening() {
++    updateAlbum((album) => ({
++        ...album,
++        collectedCardIds: ["king", "blacksmith"],
++        pendingPacks: 0,
++        duplicatePoints: 4,
++        pendingOpening: {
++            id: "opening-test",
++            cardIds: ["king", "queen", "wizard", "baker", "blacksmith"],
++        },
++    }));
++}
++
++describe("Navegación y pantalla del álbum de Astaria", () => {
++    beforeEach(() => {
++        window.localStorage.clear();
++        vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
++        container = document.createElement("div");
++        document.body.appendChild(container);
++        root = createRoot(container);
++    });
++
++    afterEach(() => {
++        act(() => root.unmount());
++        container.remove();
++        vi.restoreAllMocks();
++        vi.unstubAllGlobals();
++        window.localStorage.clear();
++    });
++
++    it("oculta el indicador del menú cuando no hay sobres", () => {
++        act(() => root.render(<AlbumMenuButton onOpen={() => {}} />));
++
++        expect(container.querySelector(".main-menu__album-badge")).toBeNull();
++    });
++
++    it("muestra el número real de sobres y permite entrar al álbum", () => {
++        grantCardPacks("test:day:1", 3);
++        const onOpen = vi.fn();
++
++        act(() => root.render(<AlbumMenuButton onOpen={onOpen} />));
++
++        expect(container.querySelector(".main-menu__album-badge")?.textContent).toBe("3");
++        click(container.querySelector("button")!);
++        expect(onOpen).toHaveBeenCalledTimes(1);
++    });
++
++    it("muestra la portada, el progreso vacío y los controles desactivados", () => {
++        renderAlbum();
++
++        expect(container.querySelector(".album-screen__cover")?.getAttribute("src"))
++            .toContain("/assets/album/book/album-cover.webp");
++        expect(container.textContent).toContain(`0 / ${cards.length}`);
++        expect(button("Abrir sobres").disabled).toBe(true);
++        expect(button("Canjear 10 puntos por un sobre").disabled).toBe(true);
++        expect(window.localStorage.getItem(ALBUM_KEY)).toBeNull();
++    });
++
++    it("canjea puntos, actualiza el contador y habilita la apertura", () => {
++        updateAlbum((album) => ({ ...album, duplicatePoints: 12 }));
++        renderAlbum();
++
++        click(button("Canjear 10 puntos por un sobre"));
++
++        expect(savedAlbum()).toMatchObject({ pendingPacks: 1, duplicatePoints: 2 });
++        expect(button("Canjear 10 puntos por un sobre").disabled).toBe(true);
++        expect(button("Abrir sobres").disabled).toBe(false);
++    });
++
++    it("abre un sobre real y guarda sus cinco cromos al finalizar", () => {
++        grantCardPacks("test:day:1", 1);
++        renderAlbum();
++        click(button("Abrir sobres"));
++
++        const pending = savedAlbum().pendingOpening;
++        expect(pending?.cardIds).toHaveLength(5);
++        expect(savedAlbum().pendingPacks).toBe(0);
++        expect(savedAlbum().collectedCardIds).toEqual([]);
++        expect(container.querySelectorAll(".album-screen__opening-card")).toHaveLength(5);
++
++        click(button("Guardar cromos"));
++
++        expect(savedAlbum().collectedCardIds).toEqual(pending?.cardIds);
++        expect(savedAlbum().pendingOpening).toBeNull();
++        expect(container.querySelector(".album-screen__cover")).not.toBeNull();
++        expect(button("Abrir sobres").disabled).toBe(true);
++    });
++
++    it("reanuda una apertura pendiente aunque no queden sobres y suma sus puntos", () => {
++        prepareOpening();
++        renderAlbum();
++
++        expect(button("Reanudar apertura").disabled).toBe(false);
++        click(button("Reanudar apertura"));
++        expect(savedAlbum().pendingOpening?.id).toBe("opening-test");
++        expect(container.querySelectorAll(".album-screen__duplicate-card")).toHaveLength(2);
++
++        click(button("Guardar cromos"));
++        expect(savedAlbum()).toMatchObject({
++            collectedCardIds: ["king", "blacksmith", "queen", "wizard", "baker"],
++            pendingPacks: 0,
++            duplicatePoints: 10,
++            pendingOpening: null,
++        });
++        expect(button("Canjear 10 puntos por un sobre").disabled).toBe(false);
++    });
++
++    it("conserva el resultado al volver al álbum y abrirlo otra vez", () => {
++        prepareOpening();
++        renderAlbum();
++        click(button("Reanudar apertura"));
++        click(button("Volver al álbum"));
++
++        const pending = savedAlbum().pendingOpening;
++        expect(container.querySelector(".album-screen__cover")).not.toBeNull();
++        click(button("Reanudar apertura"));
++        expect(savedAlbum().pendingOpening).toEqual(pending);
++        expect(savedAlbum().pendingPacks).toBe(0);
++    });
++
++    it("no inicia una apertura cuando falla la escritura", () => {
++        grantCardPacks("test:day:1", 1);
++        renderAlbum();
++        vi.spyOn(console, "warn").mockImplementation(() => undefined);
++        vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
++            throw new DOMException("Sin espacio", "QuotaExceededError");
++        });
++
++        click(button("Abrir sobres"));
++
++        expect(container.querySelector(".album-screen__error")).not.toBeNull();
++        expect(container.querySelector(".album-screen__opening")).toBeNull();
++        expect(savedAlbum()).toMatchObject({ pendingPacks: 1, pendingOpening: null });
++    });
++
++    it("permite recuperar la lectura sin borrar datos inválidos", () => {
++        window.localStorage.setItem(ALBUM_KEY, "{datos-invalidos");
++        renderAlbum();
++
++        expect(button("Abrir sobres").disabled).toBe(true);
++        expect(container.querySelector(".album-screen__unavailable")).not.toBeNull();
++        expect(window.localStorage.getItem(ALBUM_KEY)).toBe("{datos-invalidos");
++
++        window.localStorage.removeItem(ALBUM_KEY);
++        click(button("Reintentar"));
++        expect(container.querySelector(".album-screen__cover")).not.toBeNull();
++    });
++
++    it("integra los fundidos reales y actualiza el indicador al volver al menú", () => {
++        const save = createSave();
++        saveGame(save);
++        grantCardPacks("test:day:1", 1);
++        updateAlbum((album) => ({ ...album, duplicatePoints: 10 }));
++        act(() => root.render(<App />));
++
++        const entry = container.querySelector<HTMLButtonElement>(".main-menu__album")!;
++        click(entry);
++        expect(container.querySelector(".main-menu")).not.toBeNull();
++        finishNavigation();
++        expect(container.querySelector(".album-screen")).not.toBeNull();
++
++        click(button("Canjear 10 puntos por un sobre"));
++        click(button("Volver al menú"));
++        finishNavigation();
++        expect(container.querySelector(".main-menu__album-badge")?.textContent).toBe("2");
++        expect(loadGame()).toEqual(save);
++    });
++});

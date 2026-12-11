@@ -1,6 +1,7 @@
 // Coordina la navegación, las preferencias de sonido y las notificaciones de la aplicación.
 
 import AchievementsScreen from "./components/menu/AchievementsScreen";
+import AlbumScreen from "./components/album/AlbumScreen";
 import MainMenu from "./components/menu/MainMenu";
 import MonarchSelection from "./components/menu/MonarchSelection";
 import SoundPanel from "./components/modals/SoundPanel";
@@ -67,6 +68,9 @@ function App() {
                         onItems={() => {
                             navigation.navigateTo("items");
                         }}
+                        onAlbum={() => {
+                            navigation.navigateTo("album");
+                        }}
                         onSoundSettings={
                             audio.openSoundPanel
                         }
@@ -91,6 +95,15 @@ function App() {
             case "items":
                 return (
                     <ItemsScreen
+                        onBack={() => {
+                            navigation.navigateTo("menu");
+                        }}
+                    />
+                );
+
+            case "album":
+                return (
+                    <AlbumScreen
                         onBack={() => {
                             navigation.navigateTo("menu");
                         }}

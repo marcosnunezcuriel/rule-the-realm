@@ -1,5 +1,6 @@
 // Representa el menú principal y los accesos a las opciones de la aplicación.
 
+import AlbumMenuButton from "./AlbumMenuButton";
 import MapPreview from "../modals/MapPreview";
 import NewGameConfirmation from "../modals/NewGameConfirmation";
 
@@ -16,6 +17,7 @@ type MainMenuProps = {
     onCancelNewGame: () => void;
     onAchievements: () => void;
     onItems: () => void;
+    onAlbum: () => void;
     onSoundSettings: () => void;
 };
 
@@ -28,6 +30,7 @@ function MainMenu({
     onCancelNewGame,
     onAchievements,
     onItems,
+    onAlbum,
     onSoundSettings,
 }: MainMenuProps) {
 
@@ -104,6 +107,9 @@ function MainMenu({
 
                 Sonido
             </button>
+
+            {/* Botón del álbum de cromos */}
+            <AlbumMenuButton onOpen={onAlbum} />
 
             {/* Botón de objetos */}
             <button
