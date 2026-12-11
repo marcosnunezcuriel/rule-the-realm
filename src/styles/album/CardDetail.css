@@ -18,15 +18,18 @@
     overflow-y: auto;
 }
 
-.card-detail__close {
+.card-detail .card-detail__close.realm-button {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
+    top: 0.75rem;
+    right: 0.75rem;
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
     padding: 0;
+    line-height: 1;
 }
 
 .card-detail__close svg {

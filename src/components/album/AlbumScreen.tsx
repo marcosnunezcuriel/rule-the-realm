@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import AlbumBook from "./AlbumBook";
 import AlbumOpeningPreview from "./AlbumOpeningPreview";
 import { albumRules } from "../../data/album/albumRules";
 import { cards } from "../../data/album/cardDefinitions";
@@ -12,13 +13,13 @@ type AlbumScreenProps = {
     onBack: () => void;
 };
 
-const ALBUM_COVER = "/assets/album/book/album-cover.webp";
 const PACK_IMAGE = "/assets/album/card-pack/card-pack-closed.webp";
 
 // Pantalla permanente del álbum; no depende de la partida activa.
 function AlbumScreen({ onBack }: AlbumScreenProps) {
     const progress = useAlbumProgress();
     const [showOpening, setShowOpening] = useState(false);
+    const [bookPosition, setBookPosition] = useState(0);
     const album = progress.result.status === "ready"
         ? progress.result.album
         : null;
@@ -125,14 +126,11 @@ function AlbumScreen({ onBack }: AlbumScreenProps) {
                     onBack={() => setShowOpening(false)}
                 />
             ) : (
-                <div className="album-screen__book">
-                    <img
-                        className="album-screen__cover"
-                        src={assetUrl(ALBUM_COVER)}
-                        alt="Portada del álbum de Astaria"
-                        draggable={false}
-                    />
-                </div>
+                <AlbumBook
+                    collectedCardIds={album.collectedCardIds}
+                    position={bookPosition}
+                    onPositionChange={setBookPosition}
+                />
             )}
         </main>
     );

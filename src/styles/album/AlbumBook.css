@@ -1,0 +1,384 @@
+/* El libro aprovecha la altura que antes ocupaban los controles inferiores. */
+.album-screen:has(> .album-book) {
+    gap: var(--space-1);
+    padding-bottom: var(--space-2);
+}
+
+/* Libro de Astaria: las páginas se colocan sobre la ilustración original. */
+.album-book {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: var(--space-1);
+}
+
+.album-book__viewer {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: clamp(0.25rem, 1vw, 1rem);
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Las flechas no ocupan altura adicional ni invaden el pergamino. */
+.album-book .album-book__arrow.realm-button {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: clamp(2.25rem, 4vw, 3.5rem);
+    height: clamp(2.25rem, 4vw, 3.5rem);
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+/* Centrar el icono vectorial sin depender de las métricas de la fuente. */
+.album-book__arrow > svg {
+    display: block;
+    width: 58%;
+    height: 58%;
+    pointer-events: none;
+}
+
+/* La altura se calcula a partir del espacio restante bajo el encabezado. */
+.album-book__viewport {
+    display: flex;
+    flex: 1 1 0;
+    align-items: safe center;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    container-type: size;
+}
+
+.album-book__stage {
+    position: relative;
+    flex: none;
+    width: min(100%, 92rem, calc(100cqh * 1.5));
+    margin: auto;
+    aspect-ratio: 3 / 2;
+    container-type: inline-size;
+    perspective: 2400px;
+    isolation: isolate;
+    color: var(--colour-text);
+}
+
+/* En pantallas estrechas solo el libro abierto requiere desplazamiento. */
+@container (max-width: 42rem) {
+    .album-book__stage:not(.album-book__stage--closed) {
+        width: 42rem;
+    }
+}
+
+.album-book__stage:focus-visible,
+.album-book__cover-button:focus-visible,
+.album-book__card-button:focus-visible {
+    outline: 2px solid var(--colour-metal-light);
+    outline-offset: 3px;
+}
+
+.album-book__cover-button {
+    position: absolute;
+    inset: 0 16%;
+    display: grid;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Altura visible equivalente a la del libro abierto, sin deformar las tapas.
+   Las tapas tienen un 98,3 % de altura opaca; el libro abierto, un 90,1 %. */
+.album-book .album-screen__cover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: auto;
+    height: 91.7%;
+    max-width: none;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.album-book__volume,
+.album-book__base,
+.album-book__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.album-book__volume {
+    transform-style: preserve-3d;
+}
+
+.album-book__art {
+    object-fit: fill;
+    filter: drop-shadow(0 0.4rem 0.45rem var(--colour-shadow-45));
+    pointer-events: none;
+}
+
+.album-book__page {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    min-width: 0;
+}
+
+.album-book__page--left {
+    left: 0;
+    --page-start: 27%;
+    --page-end: 10%;
+}
+
+.album-book__page--right {
+    right: 0;
+    --page-start: 10%;
+    --page-end: 27%;
+}
+
+.album-book__page-content {
+    position: absolute;
+    inset: 21.3% var(--page-end) 28% var(--page-start);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25cqw;
+}
+
+.album-book__category {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.4cqw;
+    line-height: 1.1;
+    text-align: center;
+    color: var(--colour-gold-soft);
+    min-height: 1.55cqw;
+}
+
+.album-book__slots {
+    display: grid;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 0.25cqw 0.4cqw;
+}
+
+.album-book__slot {
+    width: min(100%, 9.4cqw);
+    min-width: 0;
+    align-self: center;
+    color: var(--colour-gold-soft);
+}
+
+.album-book__card-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: zoom-in;
+}
+
+.album-book__locked {
+    display: block;
+    text-align: center;
+}
+
+.album-book__locked img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+.album-book__slot .collectible-card__number {
+    margin-top: 0.15cqw;
+    font-size: 1cqw;
+    line-height: 1.1;
+}
+
+.album-book__page-number {
+    position: absolute;
+    top: calc(100% + 0.6cqw);
+    font-family: var(--font-display);
+    font-size: 1.05cqw;
+    line-height: 1.1;
+    color: var(--colour-gold-soft);
+}
+
+.album-book__status {
+    flex-shrink: 0;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--font-size-16);
+    line-height: 1.2;
+    text-align: center;
+    color: var(--colour-metal-light);
+}
+
+/* Hoja con dos caras: el contenido real gira con la ilustración. */
+.album-book__leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in-out;
+}
+
+.album-book__leaf--forward,
+.album-book__leaf--front-cover {
+    left: 50%;
+    transform-origin: left center;
+    animation-name: album-leaf-forward;
+}
+
+.album-book__leaf--backward,
+.album-book__leaf--back-cover {
+    left: 0;
+    transform-origin: right center;
+    animation-name: album-leaf-backward;
+}
+
+.album-book__leaf--forward,
+.album-book__leaf--backward {
+    animation-duration: 1100ms;
+}
+
+.album-book__leaf--front-cover,
+.album-book__leaf--back-cover {
+    animation-duration: 1450ms;
+}
+
+.album-book__leaf--reverse {
+    animation-direction: reverse;
+}
+
+.album-book__face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.album-book__face--back {
+    transform: rotateY(180deg);
+}
+
+.album-book__page--sheet {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Contorno aproximado de las hojas del recurso original, sin tapa ni lomo. */
+.album-book__page--sheet.album-book__page--left {
+    clip-path: polygon(23% 12.3%, 31% 9.8%, 55% 7%, 75% 7%, 91% 9%, 100% 14.3%, 100% 82%, 92% 78%, 70% 76%, 46% 77%, 17% 78%, 20% 65%, 21% 45%);
+}
+
+.album-book__page--sheet.album-book__page--right {
+    clip-path: polygon(0 14.3%, 10% 9%, 26% 7%, 51% 7%, 78% 12%, 80% 14%, 80% 40%, 83% 65%, 84% 78%, 69% 78%, 43% 76%, 21% 77%, 0 82%);
+}
+
+.album-book__paper {
+    position: absolute;
+    top: 0;
+    width: 200%;
+    height: 100%;
+    max-width: none;
+    object-fit: fill;
+}
+
+.album-book__page--left .album-book__paper {
+    left: 0;
+}
+
+.album-book__page--right .album-book__paper {
+    left: -100%;
+}
+
+/* La tapa parte del centro y se desplaza al abrir el volumen. */
+.album-book__volume--front {
+    animation: album-volume-front 1450ms ease-in-out both;
+}
+
+.album-book__volume--back {
+    animation: album-volume-back 1450ms ease-in-out both;
+}
+
+.album-book__base--left {
+    clip-path: inset(0 50% 0 0);
+    animation: album-base-reveal 1450ms ease-in-out both;
+}
+
+.album-book__base--right {
+    clip-path: inset(0 0 0 50%);
+    animation: album-base-reveal 1450ms ease-in-out both;
+}
+
+.album-book__volume--closing,
+.album-book__volume--closing .album-book__base {
+    animation-direction: reverse;
+}
+
+.album-book__finish-turn {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.album-book__finish-turn:focus-visible {
+    outline: 2px solid var(--colour-metal-light);
+}
+
+@keyframes album-leaf-forward {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-180deg); }
+}
+
+@keyframes album-leaf-backward {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(180deg); }
+}
+
+@keyframes album-volume-front {
+    from { transform: translateX(-25%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes album-volume-back {
+    from { transform: translateX(25%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes album-base-reveal {
+    0% { opacity: 0; }
+    25%, 100% { opacity: 1; }
+}
