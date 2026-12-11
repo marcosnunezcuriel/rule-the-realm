@@ -1,0 +1,72 @@
+/* Galería independiente para ajustar visualmente el catálogo. */
+.album-card-preview {
+    max-width: 85rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    color: var(--colour-button-text);
+}
+
+.album-card-preview__header h1 {
+    margin: 0;
+    color: var(--colour-metal-light);
+    font-family: var(--font-display);
+}
+
+.album-card-preview__header p {
+    margin: 0.5rem 0 1rem;
+}
+
+.album-card-preview__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.album-card-preview__controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.album-card-preview__controls select {
+    max-width: 100%;
+    padding: 0.4rem;
+    font: inherit;
+    color: var(--colour-text);
+    background: var(--colour-card);
+    border: 1px solid var(--colour-border-gold);
+}
+
+.album-card-preview__controls button {
+    padding: 0.5rem 1rem;
+}
+
+.album-card-preview__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+    gap: 1.25rem;
+}
+
+.album-card-preview__entry {
+    display: block;
+    width: 100%;
+    max-width: 14rem;
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--colour-metal-light);
+    cursor: pointer;
+}
+
+.album-card-preview__entry:disabled {
+    cursor: default;
+}
+
+.album-card-preview__entry:focus-visible {
+    outline: 2px solid var(--colour-metal-light);
+    outline-offset: 4px;
+}

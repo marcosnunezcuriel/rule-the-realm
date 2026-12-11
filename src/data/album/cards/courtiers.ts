@@ -6,13 +6,13 @@ export const courtiersCards = [
         id: "royal-advisor",
         name: "Consejera Real",
         rarity: "epic",
-        background: "throne-room",
+        background: "palace-interior",
         description: "Acompaña al monarca durante su reinado y le aconseja en los asuntos de la Corona.",
     },
     {
         id: "butler",
         name: "Mayordomo",
-        rarity: "common",
+        rarity: "epic",
         background: "palace-interior",
         description: "Organiza la servidumbre y vela por el buen funcionamiento de los aposentos reales.",
     },
@@ -33,7 +33,7 @@ export const courtiersCards = [
     {
         id: "court-painter",
         name: "Pintor de la corte",
-        rarity: "rare",
+        rarity: "common",
         background: "palace-interior",
         description: "Inmortaliza a los monarcas y sus hazañas mediante sus pinceles.",
     },
@@ -55,7 +55,7 @@ export const courtiersCards = [
         id: "jester",
         name: "Bufón",
         rarity: "common",
-        background: "throne-room",
+        background: "palace-interior",
         description: "Entretiene a la corte con chanzas, ocurrencias y un entusiasmo difícil de contener.",
     },
     {

@@ -5,21 +5,21 @@ export const criminalsCards = [
     {
         id: "black-baron",
         name: "Barón Negro",
-        rarity: "epic",
-        background: "dungeon",
+        rarity: "legendary",
+        background: "harbor",
         description: "Misteriosa figura de reputación sombría entre los personajes del reino.",
     },
     {
         id: "poacher",
         name: "Cazador furtivo",
         rarity: "common",
-        background: "forest",
+        background: "night-forest",
         description: "Caza en territorios protegidos desafiando las leyes de sus señores.",
     },
     {
         id: "bounty-hunter",
         name: "Cazarrecompensas",
-        rarity: "rare",
+        rarity: "common",
         background: "tavern",
         description: "Persigue fugitivos a cambio de las recompensas ofrecidas por su captura.",
     },
@@ -32,9 +32,9 @@ export const criminalsCards = [
     },
     {
         id: "swindler",
-        name: "Estafador",
+        name: "Timadora",
         rarity: "common",
-        background: "medieval-market",
+        background: "tavern",
         description: "Se sirve del engaño y de las promesas para sacar provecho de otros.",
     },
     {

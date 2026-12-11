@@ -12,22 +12,22 @@ export const religiousCards = [
     {
         id: "grand-inquisitor",
         name: "Gran Inquisidor",
-        rarity: "epic",
-        background: "eternal-star-temple",
+        rarity: "rare",
+        background: "religious-cloister",
         description: "Defiende la ortodoxia de la fe e investiga aquello que considera una amenaza espiritual.",
     },
     {
         id: "grand-master-order-eternal-star",
         name: "Gran Maestre de la Orden de la Estrella Eterna",
         rarity: "epic",
-        background: "eternal-star-temple",
+        background: "military-camp",
         description: "Dirige la orden consagrada a la Estrella Eterna.",
     },
     {
         id: "high-abbess",
         name: "Gran abadesa",
-        rarity: "rare",
-        background: "religious-cloister",
+        rarity: "epic",
+        background: "eternal-star-temple",
         description: "Guía la vida espiritual de su comunidad religiosa.",
     },
     {
@@ -41,7 +41,7 @@ export const religiousCards = [
         id: "guard-high-priest",
         name: "Guardia del Sumo Pontífice",
         rarity: "common",
-        background: "eternal-star-temple",
+        background: "religious-cloister",
         description: "Vela por la seguridad del Sumo Pontífice y de sus recintos sagrados.",
     },
     {
@@ -54,7 +54,7 @@ export const religiousCards = [
     {
         id: "street-prophet",
         name: "Profeta callejero",
-        rarity: "common",
+        rarity: "epic",
         background: "medieval-market",
         description: "Proclama presagios en las calles y advierte al pueblo de señales extraordinarias.",
     },

@@ -24,7 +24,7 @@ export const cardCategories = [
     },
     {
         id: "commoners",
-        name: "Pueblo y oficios",
+        name: "Pueblo llano",
     },
     {
         id: "criminals",

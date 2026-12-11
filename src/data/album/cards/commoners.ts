@@ -88,7 +88,7 @@ export const commonersCards = [
     },
     {
         id: "confectioner",
-        name: "Confitero",
+        name: "Confitera",
         rarity: "common",
         background: "medieval-market",
         description: "Elabora dulces y pequeñas delicias para las celebraciones.",
@@ -111,12 +111,12 @@ export const commonersCards = [
         id: "circus-ringmaster",
         name: "Director del circo",
         rarity: "rare",
-        background: "medieval-market",
+        background: "circus-fairground",
         description: "Organiza el gran circo ambulante y lleva sus espectáculos a nuevas ciudades.",
     },
     {
         id: "greengrocer",
-        name: "Frutero",
+        name: "Frutera",
         rarity: "common",
         background: "medieval-market",
         description: "Vende los frutos de las huertas y los campos en el mercado.",
@@ -167,7 +167,7 @@ export const commonersCards = [
         id: "sailor",
         name: "Marinero",
         rarity: "common",
-        background: "ship-deck",
+        background: "harbor",
         description: "Surca los mares y conoce los trabajos y peligros de la navegación.",
     },
     {
@@ -236,7 +236,7 @@ export const commonersCards = [
     {
         id: "clockmaker",
         name: "Relojero",
-        rarity: "rare",
+        rarity: "common",
         background: "medieval-workshop",
         description: "Construye y ajusta delicados mecanismos para medir el paso del tiempo.",
     },

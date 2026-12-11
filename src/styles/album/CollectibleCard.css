@@ -1,0 +1,112 @@
+/* Composición de las ilustraciones y de los textos de cada cromo. */
+.collectible-card {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    text-align: center;
+    user-select: none;
+}
+
+.collectible-card__art {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    container-type: inline-size;
+    isolation: isolate;
+}
+
+/* El marco oculta los extremos del fondo y del retrato. */
+.collectible-card__portrait-window {
+    position: absolute;
+    inset: 15% 12.5% 35.5%;
+    overflow: hidden;
+    clip-path: polygon(
+        0 15%, 12% 6%, 25% 1%, 38% 1%,
+        50% 7%, 62% 1%, 75% 1%, 88% 6%,
+        100% 15%, 100% 100%, 0 100%
+    );
+}
+
+.collectible-card__background,
+.collectible-card__portrait,
+.collectible-card__frame,
+.collectible-card__back {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.collectible-card__background {
+    inset: 0;
+    object-fit: cover;
+}
+
+.collectible-card__portrait {
+    /* Zona segura común a los cuatro marcos, sin recortar el retrato. */
+    left: 10%;
+    bottom: 9%;
+    width: 80%;
+    height: 73%;
+
+    object-fit: contain;
+    object-position: center bottom;
+    transform-origin: center bottom;
+}
+
+.collectible-card__frame,
+.collectible-card__back {
+    inset: 0;
+    object-fit: fill;
+}
+
+.collectible-card__frame {
+    z-index: 1;
+}
+
+/* La placa inferior contiene el nombre y la descripción. */
+.collectible-card__inscription {
+    position: absolute;
+    z-index: 2;
+    inset: 69% 15% 16%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8cqw;
+
+    color: #48250f;
+    overflow-wrap: anywhere;
+}
+
+.collectible-card__name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-bold);
+    font-size: 4.8cqw;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+.collectible-card__description {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: 3.4cqw;
+    line-height: 1.12;
+}
+
+/* El número se muestra fuera de la ilustración, en la página del álbum. */
+.collectible-card__number {
+    display: block;
+    margin-top: 0.125rem;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: var(--font-size-13);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
