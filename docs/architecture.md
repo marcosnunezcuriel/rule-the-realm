@@ -1,6 +1,6 @@
 # Rule the Realm · Arquitectura y alcance
 
-**Bloque 01 · Fase 01.3**
+**Bloque 01 · Fase 01.4**
 
 [Hoja de ruta](roadmap.md) · [Registro de avance](progress.md) · [Decisiones pendientes](backlog.md) · [Inventario](inventario-recursos.md)
 
@@ -65,7 +65,7 @@ El archivo `package.json` fija las tres dependencias directas. Se versiona tambi
 
 - **Separar la comprobación de tipos de la transformación.** [Vite transforma TypeScript](https://vite.dev/guide/features.html#typescript) sin verificar todos sus tipos. La compilación ejecuta primero el comprobador de TypeScript y se detiene si encuentra errores.
 - **Conservar las proporciones.** La escena de prueba utiliza una superficie lógica de 1280 × 720 y [escalado proporcional centrado](https://phaser.io/oss/docs/phaser/concepts/scale-manager). En ventanas con otra proporción pueden quedar bandas. Esta referencia provisional permite verificar el arranque. La composición de Astaria se revisará con sus recursos en el bloque 02.
-- **Mantener la escena aislada.** La comprobación de arranque no depende de la API. Se podrá distinguir un fallo de renderizado de un fallo de comunicación al conectar ambos procesos.
+- **Mantener la escena aislada.** En 01.2 la comprobación de arranque se hizo sin la API. Se podrá distinguir un fallo de renderizado de un fallo de comunicación al conectar ambos procesos.
 
 ## Servidor local · Fase 01.3
 
@@ -92,20 +92,57 @@ Spring Web MVC incorpora el servidor Tomcat embebido y la conversión de objetos
 | Respuesta correcta | HTTP 200 con contenido `application/json` |
 | Campo | `status`, cadena con valor `UP` |
 
-La consulta permite comprobar que la aplicación puede recibir una petición, resolver la ruta y devolver JSON. No altera el estado del reino ni verifica la base de datos. El controlador devuelve una respuesta constante y carece de lógica de negocio que justifique un servicio o repositorio.
+La consulta permite comprobar que la aplicación puede recibir una petición, resolver la ruta y devolver JSON. No altera el estado del reino ni verifica la base de datos. En 01.3 el controlador devolvía directamente una respuesta constante. Desde 01.4 consulta el puerto de entrada del servidor.
 
 ### Qué comprueba cada prueba
 
 1. **Prueba automatizada.** MockMvc procesa la petición dentro del contexto de Spring sin abrir un puerto de red. Comprueba el estado HTTP, el tipo de contenido y el valor del campo.
 2. **Comprobación manual.** Arrancar el JAR y consultar la dirección local desde otro proceso verifica también el empaquetado y la escucha real de Tomcat.
 
-La conexión del cliente con el servidor corresponde a 01.4. La persistencia se aborda en el bloque 03.
+## Conexión del cliente y arquitectura hexagonal · Fase 01.4
+
+**Decisión de arquitectura.** El backend sigue el modelo de puertos y adaptadores. La aplicación define las operaciones que admite. Los adaptadores traducen las solicitudes de tecnologías externas a esas operaciones. Las dependencias del código apuntan hacia el interior. El objetivo es que las futuras reglas de Astaria se puedan probar sin levantar Spring ni conectarse a una base de datos.
+
+| Pieza | Papel actual |
+|---|---|
+| `adapter.in.web.HealthController` | Adaptador de entrada. Recibe HTTP, aplica la política de orígenes local y convierte el resultado en JSON. |
+| `application.port.in.CheckHealthUseCase` | Puerto de entrada. Expresa la consulta de disponibilidad en Java sin tipos de Spring ni HTTP. |
+| `application.service.CheckHealthService` | Implementa el puerto. Devuelve el estado de la aplicación sin consultar sistemas externos. |
+| `RuleTheRealmApplication` | Arranca el proceso y registra la implementación que Spring inyecta en el controlador. |
+
+El controlador solo conoce la interfaz. El servicio implementa esa interfaz y desconoce qué controlador lo invoca. Para esta respuesta constante, la separación añade dos tipos pequeños. Su utilidad es establecer una frontera que se repetirá cuando se introduzcan operaciones de juego.
+
+**Límites actuales.** La disponibilidad es una consulta técnica. No representa una entidad del reino ni requiere almacenamiento. Cuando un caso de uso necesite guardar o recuperar datos, la aplicación definirá un puerto de salida y un adaptador externo lo implementará. Las reglas de dominio permanecerán independientes de HTTP y PostgreSQL. El modelo relacional continúa pendiente.
+
+### Compilación y herramientas
+
+[Lombok](https://projectlombok.org/setup/maven) genera el constructor que recibe el puerto en el adaptador web. Se usa la versión 1.18.48 gestionada por Spring Boot 4.2.0. Maven procesa sus anotaciones y excluye Lombok del JAR ejecutable. El núcleo de aplicación utiliza Java estándar.
+
+El ajuste de VS Code del espacio de trabajo omite el aviso de parches nuevos de Spring Boot. Afecta a quienes abran el repositorio con esa configuración. Conserva las demás comprobaciones y la versión 4.2.0. Al reconsiderar actualizaciones, quitar el ajuste permite volver a ver los avisos.
+
+### Petición, estados y límites
+
+1. Al crear la escena, Phaser muestra el título y el estado de conexión. Lanza una petición asíncrona de disponibilidad. No espera el resultado para dibujar.
+2. El cliente de HTTP toma el origen de la API de `VITE_API_URL`. La configuración local compartida está en `frontend/.env`. Las sustituciones particulares de cada entorno se pueden guardar en `.env.local` o en el archivo local del modo de Vite correspondiente. Reiniciar Vite después de cambiarlo y volver a compilar para previsualizar. Estas variables son visibles en el navegador y no deben contener secretos.
+3. Spring admite en esta ruta los orígenes HTTP locales con host `localhost` o `127.0.0.1` y puertos 5173 o 4173. Los orígenes son exactos. El control CORS del navegador no identifica al propietario de una partida.
+4. El cliente exige HTTP 200 y un JSON cuyo campo `status` valga `UP`. Distingue configuración ausente, error de red, tiempo agotado, estado HTTP inesperado y datos incorrectos. Un fallo de CORS puede manifestarse en el navegador como error de red.
+5. Cada carga de la escena realiza una consulta. Tras cinco segundos se cancela la espera y al destruirse el texto se cancela la petición pendiente. Para comprobar un cambio en el servidor hay que recargar la página.
+
+### Arranque local en Windows
+
+Usar dos terminales de PowerShell desde la raíz del repositorio. Requisitos de referencia, JDK 21, Maven 3.10.0, Node.js 24 y npm.
+
+| Terminal | Carpeta | Procedimiento |
+|---|---|---|
+| Servidor | `backend/` | Ejecutar las fases Maven `clean verify` con el JDK 21. Si Maven no está en el PATH, utilizar el ejecutable `bin/mvn.cmd` de la distribución instalada. Ejecutar con Java el JAR de `target/` terminado en `SNAPSHOT.jar`. Mantener la terminal abierta. |
+| Cliente | `frontend/` | Restaurar dependencias con `npm ci` si falta la instalación. Ejecutar las pruebas con `node --test test/health.test.mjs`, compilar con `npm run build` y arrancar con `npm run dev -- --strictPort`. Abrir [el cliente local](http://localhost:5173). |
+
+Para probar la compilación, detener el servidor de desarrollo de Vite y lanzar `npm run preview -- --strictPort` en la segunda terminal. Abrir [la previsualización](http://localhost:4173). Para probar el fallo de red, detener el servidor Java con Ctrl+C y recargar la página. Reiniciarlo y recargar para comprobar la recuperación. Si un puerto está ocupado, revisar el proceso local antes de cambiar la configuración.
 
 ## Decisiones abiertas
 
 | Cuándo | Qué falta decidir |
 |---|---|
-| 01.4 · Comunicación | Configurar la URL de la API por entorno, resolver el acceso desde el navegador y tratar fallos de conexión. |
 | Bloque 03 · Datos | Versión efectiva de PostgreSQL, acceso a las partidas y separación entre partida, colecciones y ajustes. Las cuentas de usuario siguen sin decidirse. |
 | Antes de publicar v1.0.0 | Alojamiento de Spring Boot y conexión del cliente público con la API. |
 

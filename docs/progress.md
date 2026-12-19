@@ -99,4 +99,36 @@ Spring Boot 4.2.0 y Java 21. Prueba automatizada superada.
 Servidor arrancado en el puerto 8080. GET /api/health devuelve
 HTTP 200, contenido JSON y el estado UP.
 
-**Siguiente fase prevista** · 01.4, conectar el cliente y el servidor tras confirmar el cierre de 01.3.
+### 01.4 · Conectar el cliente y el servidor
+
+**Estado 01.4** · Fase validada. Cliente Phaser conectado al servidor Spring Boot.
+
+| Dato | Referencia |
+|---|---|
+| Rama | `feat/block-01-foundations` |
+| Revisión de partida | [2eec006](https://github.com/marcosnunezcuriel/rule-the-realm/commit/2eec006a548fb5d3d813c5ec98a87f9fe1158aeb) · Cierre de 01.3 |
+| Objetivo | Mostrar en Phaser la disponibilidad de Spring Boot y explicar un fallo sin bloquear la escena. |
+| Decisiones de Marcos | Arquitectura hexagonal, Lombok y mantener Spring Boot 4.2.0. Ocultar el aviso de parches nuevos en el espacio de trabajo. |
+| Implementación | [Arranque en Windows y responsabilidades](architecture.md). Puerto de entrada, servicio Java y adaptador HTTP. Orígenes locales explícitos. Configuración de Vite por entorno y tiempo máximo de espera de cinco segundos. |
+
+#### Pruebas aisladas del código propuesto
+
+| Comprobación | Resultado |
+|---|---|
+| Maven y Java | Maven 3.10.0, JDK 21 y Spring Boot 4.2.0. Verificación sin conexión con caché local y agente de Mockito precargado en la JVM de pruebas. Tres pruebas MockMvc superadas. |
+| JAR ejecutable | Empaquetado correcto. Se comprobó que Lombok no aparece en el JAR y que Tomcat arranca en un puerto local temporal. |
+| Orígenes del navegador | Peticiones HTTP reales con los cuatro orígenes admitidos devolvieron 200 y su cabecera de autorización de origen. El origen externo de prueba recibió 403. |
+| Cliente | Cinco pruebas con Node superadas. Tipos y compilación correctos. Vite mantiene el aviso de tamaño del JavaScript. |
+| Integración | La función TypeScript ejecutada desde Node obtuvo disponibilidad con el JAR en marcha y fallo de red tras detenerlo. Un servidor de prueba sin respuesta produjo tiempo agotado a los cinco segundos. Se comprobó también la ausencia de configuración. |
+
+#### Cierre del bloque
+
+Comprobar en el navegador el estado positivo al cargar, el aviso al recargar con el servidor detenido y la recuperación al volver a arrancarlo y recargar. Revisar la previsualización y el aviso de parche en VS Code. Registrar los resultados antes de confirmar el commit.
+
+**Resultado local 01.4** · Backend compilado correctamente con Lombok.
+Tres pruebas de Spring y cinco pruebas del cliente superadas.
+Conexión HTTP comprobada en desarrollo y previsualización.
+Gestión del servidor apagado y recuperación verificadas.
+Advertencia de actualización de parche desactivada en VS Code.
+
+La integración de la rama del bloque en `develop` queda pendiente de la validación y del commit de 01.4. Comprobar el historial remoto antes de iniciar el bloque 02. La rama `main` se reserva para v1.0.0.
