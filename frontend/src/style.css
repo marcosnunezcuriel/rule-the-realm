@@ -1,0 +1,13 @@
+body {
+    margin: 0;
+    background: #10131b;
+}
+
+#game {
+    height: 100vh;
+    height: 100dvh;
+}
+
+canvas {
+    display: block;
+}

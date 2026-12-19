@@ -1,6 +1,6 @@
 # Rule the Realm · Arquitectura y alcance
 
-**Bloque 01 · Fase 01.1**
+**Bloque 01 · Fase 01.2**
 
 [Hoja de ruta](roadmap.md) · [Registro de avance](progress.md) · [Decisiones pendientes](backlog.md) · [Inventario](inventario-recursos.md)
 
@@ -48,14 +48,32 @@ La aceptación suma cinco puntos de prestigio incluso cuando ya se tienen 100. L
 
 Los resultados anteriores se deducen de las fuentes. Queda pendiente reproducirlos en el TFG. La fase 05.1 iniciará los catálogos de eventos y personajes.
 
+## Cliente local · Fase 01.2
+
+El cliente se ubica en `frontend/`. La página dispone de un contenedor para el lienzo. El punto de entrada, `src/main.ts`, crea el juego y registra la escena de prueba, `src/scenes/StartScene.ts`. Esta escena muestra el título y la versión de Phaser que se ha cargado. No necesita servidor de juego, imágenes ni audio.
+
+| Herramienta | Versión de referencia | Función |
+|---|---|---|
+| Node.js y npm | 24.15.0 y 12.2.3 | Entorno utilizado para la comprobación aislada. npm gestiona las dependencias y los comandos del proyecto. |
+| [Phaser](https://phaser.io/download/release/v4.3.0) | 4.3.0 | Motor de escenas y renderizado. Su paquete incorpora los tipos. |
+| [TypeScript](https://github.com/microsoft/TypeScript/releases/tag/v6.0.3) | 6.0.3 | Comprobación estricta del código de la aplicación sin generar JavaScript adicional. |
+| [Vite](https://github.com/vitejs/vite/releases/tag/v8.4.4) | 8.4.4 | Servidor de desarrollo y compilación para navegador. |
+
+El archivo `package.json` fija las tres dependencias directas. Se versiona también `package-lock.json`, generado por npm al instalar, para reproducir la resolución de dependencias. Se excluyen del control de versiones `node_modules/` y `dist/`.
+
+### Decisiones de implementación
+
+- **Separar la comprobación de tipos de la transformación.** [Vite transforma TypeScript](https://vite.dev/guide/features.html#typescript) sin verificar todos sus tipos. La compilación ejecuta primero el comprobador de TypeScript y se detiene si encuentra errores.
+- **Conservar las proporciones.** La escena de prueba utiliza una superficie lógica de 1280 × 720 y [escalado proporcional centrado](https://phaser.io/oss/docs/phaser/concepts/scale-manager). En ventanas con otra proporción pueden quedar bandas. Esta referencia provisional permite verificar el arranque. La composición de Astaria se revisará con sus recursos en el bloque 02.
+- **Mantener la escena aislada.** La comprobación de arranque no depende de la API. Se podrá distinguir un fallo de renderizado de un fallo de comunicación al conectar ambos procesos.
+
 ## Decisiones abiertas
 
 | Cuándo | Qué falta decidir |
 |---|---|
-| 01.2 · Cliente | Versiones compatibles de Phaser, TypeScript y entorno de desarrollo, gestor de paquetes y herramienta de compilación. |
 | 01.3 · Servidor | Versión de Spring Boot, lenguaje JVM, JDK y herramienta de construcción. Java figura como propuesta. |
 | 01.4 · Comunicación | Contrato inicial, dirección local de la API y tratamiento de errores. Se propone HTTP con JSON. |
 | Bloque 03 · Datos | Versión efectiva de PostgreSQL, acceso a las partidas y separación entre partida, colecciones y ajustes. Las cuentas de usuario siguen sin decidirse. |
 | Antes de publicar v1.0.0 | Alojamiento de Spring Boot y conexión del cliente público con la API. |
 
-La organización prevista es un único repositorio con `frontend/`, `backend/` y `docs/`. En 01.1 solo se incorpora documentación.
+La organización prevista es un único repositorio con `frontend/`, `backend/` y `docs/`. En 01.2 corresponden el cliente y la documentación.
