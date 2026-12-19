@@ -4,7 +4,7 @@
 
 ### 01.1 · Documentar la base de partida
 
-**Estado** · Fase validada. Cliente Phaser inicializado y comprobado en local.
+**Estado** · Fase validada. Ramas, documentación, enlaces y decisiones pendientes comprobados en local.
 
 | Dato | Referencia |
 |---|---|
@@ -36,7 +36,7 @@
 
 ### 01.2 · Inicializar el cliente
 
-**Estado** · Pendiente de validación en el clon de Marcos.
+**Estado** · Fase validada. Cliente Phaser inicializado y comprobado en local.
 
 | Dato | Referencia |
 |---|---|
@@ -49,21 +49,54 @@ Se ha acordado usar Vite y npm. La configuración fija Phaser 4.3.0, TypeScript 
 
 #### Evidencia de la prueba aislada
 
-En una carpeta temporal ajena al clon se comprobó el código propuesto con Node.js 24.15.0 y npm 12.2.3. Se usaron paquetes de la caché local porque el registro de npm no estaba accesible en ese entorno. La instalación desde el registro y la generación del archivo de bloqueo quedan por comprobar en el clon.
+En una carpeta temporal ajena al clon se comprobó el código propuesto con Node.js 24.15.0 y npm 12.2.3. Se usaron paquetes de la caché local porque el registro de npm no estaba accesible en ese entorno. La revisión posterior de GitHub confirmó el archivo de bloqueo y las tres versiones directas.
 
 | Comprobación | Resultado |
 |---|---|
 | Tipos y compilación | La comprobación de tipos y la compilación de Vite terminaron con código de salida 0. |
 | Salida de la compilación | Se verificaron el HTML, sus referencias a JavaScript y CSS y la presencia del título y de la versión en el JavaScript. Vite avisó de un fragmento superior a 500 kB. |
-| Servidor de desarrollo | Vite indicó que estaba listo. El navegador de prueba agotó el tiempo de conexión. El renderizado sigue pendiente de comprobación visual. |
+| Servidor de desarrollo | Vite indicó que estaba listo. El navegador de prueba agotó el tiempo de conexión. Marcos confirmó posteriormente el renderizado en su clon. |
 
 #### Validación en el clon
 
-Comprobar la instalación, las tres versiones directas, el título y la versión de Phaser en pantalla, el centrado al redimensionar, la recarga y la compilación. Registrar el resultado antes del commit.
+La captura de Marcos muestra el título y la versión de Phaser en el navegador en localhost:5173. El commit [78db326](https://github.com/marcosnunezcuriel/rule-the-realm/commit/78db326970473f4ff665ae697426525cd127d624) recoge la comprobación local.
 
 **Resultado local** · Dependencias instaladas y versiones verificadas.
 Comprobación de tipos correcta. Escena inicial visible en el navegador,
 centrada tras redimensionar y funcional después de recargar.
 Compilación y previsualización completadas correctamente.
 
-**Siguiente fase prevista** · 01.3, inicializar el servidor tras validar la fase 01.2.
+### 01.3 · Inicializar el servidor
+
+**Estado** · Fase validada. Servidor Spring Boot inicializado y comprobado en local.
+
+| Dato | Referencia |
+|---|---|
+| Rama del bloque | `feat/block-01-foundations` |
+| Revisión de partida | [78db326](https://github.com/marcosnunezcuriel/rule-the-realm/commit/78db326970473f4ff665ae697426525cd127d624) |
+| Objetivo | Arrancar el servidor local y comprobar una respuesta HTTP conocida. |
+| Decisiones | Java 21, Maven y Spring Boot 4.2.0 con Spring Web MVC y su módulo de pruebas. |
+| Alcance | Módulo `backend/`, consulta de disponibilidad y prueba automatizada. [Contrato y responsabilidades](architecture.md). |
+
+Se ha corregido la ubicación del estado de validación del cliente, que figuraba bajo 01.1 mientras el apartado 01.2 ya recogía su resultado satisfactorio.
+
+#### Evidencia de la comprobación aislada
+
+- Se identificaron el JDK Temurin 21.0.11 y Maven 3.10.0. La distribución local de Maven se encontraba en la caché de Maven Wrapper.
+- Se contrastaron los módulos y la configuración de pruebas con las fuentes de Spring Boot 4.2.0. El entorno de comprobación no pudo resolver el nombre de Maven Central y carecía del POM padre 4.2.0. La compilación de la versión elegida sigue pendiente.
+- Como comprobación complementaria se compilaron las mismas clases Java con Spring Boot 4.1.2 en una carpeta temporal. Tras un problema de carga dinámica se configuró el agente de pruebas al iniciar la JVM de esa prueba. MockMvc registró una prueba superada, cero fallos y cero errores. Faltaban dependencias del complemento de empaquetado en la caché. El arranque directo de las clases compiladas con Tomcat en un puerto local temporal devolvió HTTP 200 y el valor `UP` en el campo `status`.
+- El resultado con 4.1.2 es orientativo. La versión prevista en el proyecto se mantiene en 4.2.0.
+
+#### Validación en el clon
+
+1. Confirmar que Maven utiliza el JDK 21 y que el proyecto resuelve Spring Boot 4.2.0.
+2. Verificar que la prueba de disponibilidad pasa y se genera el JAR ejecutable.
+3. Arrancar el JAR, consultar `GET http://127.0.0.1:8080/api/health` y comprobar HTTP 200, tipo JSON y campo `status` con valor `UP`.
+4. Detener el servidor. Comprobar que `backend/target/` queda fuera de Git.
+
+**Resultado local 01.3** · Compilación y empaquetado correctos con
+Spring Boot 4.2.0 y Java 21. Prueba automatizada superada.
+Servidor arrancado en el puerto 8080. GET /api/health devuelve
+HTTP 200, contenido JSON y el estado UP.
+
+**Siguiente fase prevista** · 01.4, conectar el cliente y el servidor tras confirmar el cierre de 01.3.

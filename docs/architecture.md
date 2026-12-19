@@ -1,6 +1,6 @@
 # Rule the Realm · Arquitectura y alcance
 
-**Bloque 01 · Fase 01.2**
+**Bloque 01 · Fase 01.3**
 
 [Hoja de ruta](roadmap.md) · [Registro de avance](progress.md) · [Decisiones pendientes](backlog.md) · [Inventario](inventario-recursos.md)
 
@@ -67,13 +67,46 @@ El archivo `package.json` fija las tres dependencias directas. Se versiona tambi
 - **Conservar las proporciones.** La escena de prueba utiliza una superficie lógica de 1280 × 720 y [escalado proporcional centrado](https://phaser.io/oss/docs/phaser/concepts/scale-manager). En ventanas con otra proporción pueden quedar bandas. Esta referencia provisional permite verificar el arranque. La composición de Astaria se revisará con sus recursos en el bloque 02.
 - **Mantener la escena aislada.** La comprobación de arranque no depende de la API. Se podrá distinguir un fallo de renderizado de un fallo de comunicación al conectar ambos procesos.
 
+## Servidor local · Fase 01.3
+
+El módulo `backend/` utiliza Java 21 y [Spring Boot 4.2.0](https://docs.spring.io/spring-boot/4.2/system-requirements.html). La herramienta de construcción es [Apache Maven](https://maven.apache.org/), con 3.10.0 como referencia de desarrollo. Maven debe ejecutarse con el JDK 21. El proyecto declara la versión de Java en el POM y hereda de Spring Boot la gestión de las versiones de sus dependencias. El identificador técnico `0.0.0-SNAPSHOT` distingue el artefacto de desarrollo de la entrega del juego.
+
+### Componentes y responsabilidades
+
+| Componente | Responsabilidad |
+|---|---|
+| `RuleTheRealmApplication` | Arrancar Spring Boot y detectar los componentes del paquete raíz y sus subpaquetes. |
+| `HealthController` | Atender la consulta de disponibilidad mediante Spring Web MVC. |
+| `application.properties` | Identificar la aplicación y limitar la escucha local a 127.0.0.1 en el puerto 8080. |
+| `HealthControllerTest` | Cargar el contexto de la aplicación y comprobar el contrato mediante MockMvc. |
+
+Spring Web MVC incorpora el servidor Tomcat embebido y la conversión de objetos a JSON. El módulo de pruebas web se limita a las pruebas. Maven genera el JAR ejecutable en `backend/target/`, que se excluye del historial de Git.
+
+### Contrato de disponibilidad
+
+| Elemento | Valor esperado |
+|---|---|
+| Método y ruta | `GET /api/health` |
+| Dirección local | [http://127.0.0.1:8080/api/health](http://127.0.0.1:8080/api/health) |
+| Petición | Sin parámetros ni cuerpo |
+| Respuesta correcta | HTTP 200 con contenido `application/json` |
+| Campo | `status`, cadena con valor `UP` |
+
+La consulta permite comprobar que la aplicación puede recibir una petición, resolver la ruta y devolver JSON. No altera el estado del reino ni verifica la base de datos. El controlador devuelve una respuesta constante y carece de lógica de negocio que justifique un servicio o repositorio.
+
+### Qué comprueba cada prueba
+
+1. **Prueba automatizada.** MockMvc procesa la petición dentro del contexto de Spring sin abrir un puerto de red. Comprueba el estado HTTP, el tipo de contenido y el valor del campo.
+2. **Comprobación manual.** Arrancar el JAR y consultar la dirección local desde otro proceso verifica también el empaquetado y la escucha real de Tomcat.
+
+La conexión del cliente con el servidor corresponde a 01.4. La persistencia se aborda en el bloque 03.
+
 ## Decisiones abiertas
 
 | Cuándo | Qué falta decidir |
 |---|---|
-| 01.3 · Servidor | Versión de Spring Boot, lenguaje JVM, JDK y herramienta de construcción. Java figura como propuesta. |
-| 01.4 · Comunicación | Contrato inicial, dirección local de la API y tratamiento de errores. Se propone HTTP con JSON. |
+| 01.4 · Comunicación | Configurar la URL de la API por entorno, resolver el acceso desde el navegador y tratar fallos de conexión. |
 | Bloque 03 · Datos | Versión efectiva de PostgreSQL, acceso a las partidas y separación entre partida, colecciones y ajustes. Las cuentas de usuario siguen sin decidirse. |
 | Antes de publicar v1.0.0 | Alojamiento de Spring Boot y conexión del cliente público con la API. |
 
-La organización prevista es un único repositorio con `frontend/`, `backend/` y `docs/`. En 01.2 corresponden el cliente y la documentación.
+El repositorio agrupa el cliente en `frontend/`, el servidor en `backend/` y la documentación en `docs/`. Cada aplicación tiene su propio proceso de construcción.
